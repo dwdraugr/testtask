@@ -6,6 +6,10 @@ namespace App\Payroll;
 
 use App\Model\Developer;
 
+use function is_string;
+
+use Normalizer;
+
 /**
  * The roster, and the single place that decides whether a string names a person
  * on it.
@@ -102,7 +106,12 @@ final readonly class DeveloperDirectory
 
         $collapsed = preg_replace('/\s+/u', ' ', $cleaned) ?? $cleaned;
 
-        return strtr(mb_strtolower(trim($collapsed)), ['ё' => 'е']);
+        // Composed form first: "й" written as и + U+0306 is the same letter to a
+        // reader and a different string to PHP, and the mismatch costs a payment.
+        $composed = Normalizer::normalize($collapsed, Normalizer::FORM_C);
+        $folded = is_string($composed) ? $composed : $collapsed;
+
+        return strtr(mb_strtolower(trim($folded)), ['ё' => 'е']);
     }
 
     /**

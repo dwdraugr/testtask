@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Audit\Check;
 
-use App\Audit\DatasetCheck;
 use App\Audit\Finding;
 use App\Audit\StringDistance;
 use App\Model\Dataset;
@@ -24,12 +23,15 @@ use function sprintf;
  * the difference between "this person left the company" and "somebody typed a
  * Cyrillic letter into a Latin login" — and only one of those is a bug.
  */
-final readonly class RosterCheck implements DatasetCheck
+final readonly class RosterCheck
 {
     private const int NEAR_MISS_DISTANCE = 2;
 
     private const int SAMPLE_LIMIT = 8;
 
+    /**
+     * @return list<Finding>
+     */
     public function run(Dataset $dataset, DeveloperDirectory $directory, ?string $month): array
     {
         return [

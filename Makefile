@@ -12,8 +12,10 @@ install: ## Install both dependency trees
 	cd $(BACKEND) && composer install
 	cd $(FRONTEND) && npm ci
 
-audit: ## Check the source files before trusting any figure (start here)
-	cd $(BACKEND) && php bin/console payroll:audit --month=2026-07
+MONTH ?= 2026-07
+
+audit: ## Check the source files before trusting any figure (start here). MONTH=YYYY-MM
+	cd $(BACKEND) && php bin/console payroll:audit --month=$(MONTH)
 
 back: ## Serve the API on :8000
 	cd $(BACKEND) && symfony server:start --port=8000

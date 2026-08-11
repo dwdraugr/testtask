@@ -1,5 +1,12 @@
 vendor
 var
+tests
+.env.dev
+.env.test
+phpstan.neon
+phpunit.dist.xml
+.php-cs-fixer.dist.php
+.editorconfig
 .env.local
 .env.*.local
 .php-cs-fixer.cache

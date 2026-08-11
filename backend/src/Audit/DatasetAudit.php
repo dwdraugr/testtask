@@ -25,32 +25,19 @@ use App\Payroll\DeveloperDirectory;
  */
 final readonly class DatasetAudit
 {
-    /** @var list<DatasetCheck> */
-    private array $checks;
-
-    public function __construct()
-    {
-        $this->checks = [
-            new FieldNameCheck(),
-            new VocabularyCheck(),
-            new RosterCheck(),
-            new ShapeCheck(),
-        ];
-    }
-
     /**
      * @return list<Finding>
      */
     public function run(Dataset $dataset, ?string $month = null): array
     {
         $directory = new DeveloperDirectory($dataset->developers);
-        $findings = [];
 
-        foreach ($this->checks as $check) {
-            foreach ($check->run($dataset, $directory, $month) as $finding) {
-                $findings[] = $finding;
-            }
-        }
+        $findings = [
+            ...new FieldNameCheck()->run($dataset, $directory, $month),
+            ...new VocabularyCheck()->run($dataset, $directory, $month),
+            ...new RosterCheck()->run($dataset, $directory, $month),
+            ...new ShapeCheck()->run($dataset, $directory, $month),
+        ];
 
         usort($findings, static fn (Finding $a, Finding $b): int => self::weight($a->level) <=> self::weight($b->level));
 

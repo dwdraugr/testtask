@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Audit\Check;
 
-use App\Audit\DatasetCheck;
 use App\Audit\Finding;
 use App\Model\Dataset;
 use App\Model\MalformedRecord;
@@ -21,7 +20,7 @@ use function sprintf;
  * estimates — stop being defensible past a certain share. These are the
  * thresholds that turn "the numbers look low" into "do not pay this out yet".
  */
-final readonly class ShapeCheck implements DatasetCheck
+final readonly class ShapeCheck
 {
     /** Past this share of unreadable records, the format itself is suspect. */
     private const float MALFORMED_SHARE_LIMIT = 0.25;
@@ -34,6 +33,9 @@ final readonly class ShapeCheck implements DatasetCheck
 
     private const float RATE_PER_POINT = 25.0;
 
+    /**
+     * @return list<Finding>
+     */
     public function run(Dataset $dataset, DeveloperDirectory $directory, ?string $month): array
     {
         return [

@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Audit\Check;
 
-use App\Audit\DatasetCheck;
 use App\Audit\Finding;
 use App\Json\FieldMap;
 use App\Json\ReadObservations;
@@ -25,7 +24,7 @@ use function sprintf;
  * and the payroll simply comes out with the piece rate missing. Naming the
  * fields nothing reads turns a silent wrong number into a sentence.
  */
-final readonly class FieldNameCheck implements DatasetCheck
+final readonly class FieldNameCheck
 {
     /**
      * Fields whose absence degrades quietly instead of failing. A missing `key`
@@ -34,6 +33,9 @@ final readonly class FieldNameCheck implements DatasetCheck
      */
     private const array SILENTLY_DEGRADING = ['estimate', 'assignee', 'resolvedAt'];
 
+    /**
+     * @return list<Finding>
+     */
     public function run(Dataset $dataset, DeveloperDirectory $directory, ?string $month): array
     {
         return [

@@ -11,24 +11,11 @@ use function in_array;
 /**
  * Decides whether a task is payable, and if not, why.
  *
- * A task can break several rules at once. It is reported under the first one
- * that matches, so the counts across reason groups sum to the number of excluded
- * records with nothing double-counted. That makes the evaluation order part of
- * the contract rather than an accident:
- *
- *   1. a repeated key is not a second task at all
- *   2. Rejected and Duplicate are never paid, whatever else is true of them
- *   3. unfinished work is not payable
- *   4. finished work with no date cannot be placed in a month
- *   5. finished work in another month is not this month's cost
- *   6. only then does it matter who to pay
- *   7. and only then whether there is an estimate to pay on
- *
- * Status before assignee is deliberate: an unassigned task that is still Open is
- * more usefully reported as unfinished than as unassigned.
- *
- * Stateful for the duration of one calculation, because "already seen" is the
- * whole of the duplicate rule.
+ * A task can break several rules at once and is reported under the first that
+ * matches, so group counts sum to the number of exclusions with nothing counted
+ * twice. That makes the order below part of the contract. Status is checked
+ * before assignee deliberately: an unassigned task that is still Open is more
+ * usefully reported as unfinished than as unassigned.
  */
 final class TaskFilter
 {
@@ -47,75 +34,6 @@ final class TaskFilter
         private readonly EstimateResolver $estimates,
         private readonly array $duplicates = [],
     ) {
-    }
-
-    /**
-     * Decides which record owns each key, before anything is paid.
-     *
-     * The obvious rule — first occurrence wins — quietly underpays. A task that
-     * was closed in June, reopened, and closed again in July exports as two
-     * records under one key; taking the first pays nothing, and the reason
-     * reported for the July record is "duplicate", which tells the reader
-     * nothing about the money they did not receive.
-     *
-     * So the payable record wins, and file order only breaks a tie. This follows
-     * the same principle as paying a task whose dates disagree: refusing to pay
-     * for work that was demonstrably done is the more expensive mistake.
-     *
-     * Keys are compared normalised. `PAY-1` and `pay-1` are one task in every
-     * tracker there is, and treating them as two pays for it twice — which no
-     * exclusion would report, because nothing was excluded.
-     *
-     * @param list<Task> $tasks
-     *
-     * @return array<int, true> positions to reject as duplicates
-     */
-    public static function findDuplicates(array $tasks, Period $period): array
-    {
-        $winners = [];
-
-        foreach ($tasks as $index => $task) {
-            $key = self::normaliseKey($task->key);
-            $incumbent = $winners[$key] ?? null;
-
-            if (null === $incumbent) {
-                $winners[$key] = $index;
-
-                continue;
-            }
-
-            if (!self::isPayable($tasks[$incumbent], $period) && self::isPayable($task, $period)) {
-                $winners[$key] = $index;
-            }
-        }
-
-        $duplicates = [];
-
-        foreach (array_keys($tasks) as $index) {
-            if (!in_array($index, $winners, true)) {
-                $duplicates[$index] = true;
-            }
-        }
-
-        return $duplicates;
-    }
-
-    /**
-     * Whether a record could be paid at all — status and period only. Assignee
-     * and estimate are deliberately not consulted: a record that names nobody is
-     * still the better candidate than one closed in another month, and it will
-     * report its own reason once it wins.
-     */
-    private static function isPayable(Task $task, Period $period): bool
-    {
-        return in_array(mb_strtolower(trim($task->status)), self::PAYABLE_STATUSES, true)
-            && null !== $task->resolvedAt
-            && $period->contains($task->resolvedAt);
-    }
-
-    public static function normaliseKey(string $key): string
-    {
-        return mb_strtolower(trim($key));
     }
 
     public function decide(Task $task, int $index): TaskDecision
@@ -158,28 +76,71 @@ final class TaskFilter
             return TaskDecision::excluded(TaskExclusionReason::NoMedianForType);
         }
 
-        return TaskDecision::paid($developer, $estimate, $this->warningFor($task));
+        return TaskDecision::paid(
+            $developer,
+            $estimate->points,
+            $estimate->imputed,
+            $task->hasInconsistentDates() ? 'resolved_before_started' : null,
+        );
     }
 
     /**
-     * Excluding a task withholds an amount, and the report exists to say how
-     * much. The figure is what the task would have been paid — including a
-     * median substitution, since that is what the rules would have done with it.
+     * Decides which record owns each key, before anything is paid.
+     *
+     * First-occurrence-wins quietly underpays: a task closed in June, reopened
+     * and closed again in July exports as two records, and taking the first pays
+     * nothing. So the payable record wins and file order only breaks ties.
+     *
+     * Keys are compared normalised — `PAY-1` and `pay-1` are one task, and
+     * treating them as two pays for it twice with nothing excluded to show for it.
+     *
+     * @param list<Task> $tasks
+     *
+     * @return array<int, true> positions to reject as duplicates
+     */
+    public static function findDuplicates(array $tasks, Period $period): array
+    {
+        $winners = [];
+
+        foreach ($tasks as $index => $task) {
+            $key = mb_strtolower(trim($task->key));
+            $incumbent = $winners[$key] ?? null;
+
+            if (null === $incumbent || (!self::isPayable($tasks[$incumbent], $period) && self::isPayable($task, $period))) {
+                $winners[$key] = $index;
+            }
+        }
+
+        $duplicates = [];
+
+        foreach (array_keys($tasks) as $index) {
+            if (!in_array($index, $winners, true)) {
+                $duplicates[$index] = true;
+            }
+        }
+
+        return $duplicates;
+    }
+
+    /**
+     * Status and period only. A record naming nobody is still a better candidate
+     * than one closed in another month, and it reports its own reason once it wins.
+     */
+    private static function isPayable(Task $task, Period $period): bool
+    {
+        return in_array(mb_strtolower(trim($task->status)), self::PAYABLE_STATUSES, true)
+            && null !== $task->resolvedAt
+            && $period->contains($task->resolvedAt);
+    }
+
+    /**
+     * Carries what the task would have been paid, so the report can say what the
+     * exclusion cost.
      */
     private function reject(Task $task, TaskExclusionReason $reason): TaskDecision
     {
         $estimate = $this->estimates->resolve($task);
 
         return TaskDecision::excluded($reason, null === $estimate ? 0.0 : $estimate->points);
-    }
-
-    /**
-     * Dates that cannot both be true. The task is still paid: refusing to pay
-     * over a bad timestamp underpays a real person for work that was done, which
-     * is the more expensive mistake.
-     */
-    private function warningFor(Task $task): ?string
-    {
-        return $task->hasInconsistentDates() ? 'resolved_before_started' : null;
     }
 }

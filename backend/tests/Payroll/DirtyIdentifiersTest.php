@@ -13,6 +13,7 @@ use App\Repository\JsonDataSource;
 
 use const JSON_THROW_ON_ERROR;
 
+use Normalizer;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 
@@ -149,6 +150,29 @@ final class DirtyIdentifiersTest extends TestCase
         // median at all and withhold the payment.
         self::assertSame(12.0, $result->totals->points);
         self::assertSame([], $result->excluded->taskGroups);
+    }
+
+    /**
+     * The same name in decomposed form: "й" as и + U+0306. Identical to a reader,
+     * a different string to PHP, and the mismatch withholds the payment.
+     */
+    public function testAnAssigneeInDecomposedUnicodeStillMatches(): void
+    {
+        $decomposed = Normalizer::normalize('Алексей Зайцев', Normalizer::FORM_D);
+        self::assertIsString($decomposed);
+        self::assertNotSame('Алексей Зайцев', $decomposed, 'the fixture must actually differ');
+
+        $result = $this->calculate(
+            [['name' => 'Алексей Зайцев', 'login' => 'azaitsev', 'fixed' => 4000]],
+            [[
+                'key' => 'PAY-1', 'project' => 'PAY', 'type' => 'Task', 'status' => 'Done',
+                'estimate' => 4, 'assignee' => $decomposed,
+                'inProgressAt' => '2026-07-01T09:00:00Z', 'resolvedAt' => '2026-07-10T12:00:00Z',
+            ]],
+        );
+
+        self::assertSame(1, $result->totals->tasks);
+        self::assertSame(100.0, $result->totals->piece);
     }
 
     public function testCommitHashesDifferingOnlyByCaseCountOnce(): void

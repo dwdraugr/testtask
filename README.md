@@ -31,12 +31,18 @@ make front     # screen on :3000
 
 ### `make audit` first
 
+It prints four notes and five warnings on the sample data; abridged, the two
+worth reading are:
+
 ```
-$ make audit
- NOTE   coverage            110 tasks, 101 with a usable estimate (92%)
- WARN   unknown_status      "Won't Fix" — 1 tasks, currently unpaid
- WARN   implausible_estimate PAY-ESTIMATE-LARGE — 999 points against a 5 median, worth $24,975.00
- [OK] 0 error(s), 5 warning(s), 4 note(s) — nothing fatal
+ WARN   unknown_status  Some tasks carry a status the rules do not recognise.
+    "Won't Fix" — 1 tasks, currently unpaid
+
+ WARN   implausible_estimate  1 task(s) carry an estimate far above the median for
+                              their type. They are paid in full, because no rule caps one.
+    PAY-ESTIMATE-LARGE — 999 points against a 5 median for "Task", worth $24,975.00
+
+ [OK] 0 error(s), 5 warning(s), 4 note(s) — nothing fatal.
 ```
 
 On data nobody has seen before, this is the command worth running before believing any
@@ -48,10 +54,18 @@ every task simply reads as unestimated and the piece rate quietly vanishes. The 
 names the fields nothing reads, so a silent wrong number becomes a sentence:
 
 ```
- ERROR field_never_found  No task carries a "estimate" field under any name we accept
-   names we would have accepted: estimate, storyPoints, story_points, points, sp
-   unread keys present in tasks.json: effort
+ ERROR  field_never_found No task carries a "estimate" field under any name we
+                          accept, so every task is treated as if it had none.
+    names we would have accepted: estimate, storyPoints, story_points, points, sp, estimation
+    unread keys present in tasks.json: effort
+
+ ERROR  no_estimates No task carries a usable estimate. There is no median to
+                     impute from, so every task will be unpaid and the piece rate
+                     will be zero for everyone.
 ```
+
+Two errors, from two independent checks: one names the field, the other names the
+consequence.
 
 ---
 
@@ -161,7 +175,10 @@ is a small change.
 | `resolvedAt` earlier than `inProgressAt` | **Paid**, and reported in `warnings` | Refusing to pay over a bad timestamp underpays a real person for work that was done. The cheaper mistake is to pay and flag |
 | Estimate that is zero, negative or non-numeric | Treated as absent, so the median applies; the substitution is reported | A `0` is a data-entry defect, not a claim the work was free |
 | An implausibly large estimate | **Paid in full**, and flagged by the audit with its cost | No rule caps an estimate. Capping it would be inventing one; saying `999 points, worth $24,975` lets whoever signs the payment decide |
-| Repeated task key | First occurrence counts, later ones are `duplicate_key` | Paying both would double-count. Which one is "first" is file order, so record order is part of the contract |
+| Repeated task key | The payable record counts, later ones are `duplicate_key`; file order only breaks ties | Paying both double-counts, but taking whichever came first pays nothing for a task closed in June, reopened, and closed again in July |
+| Keys, hashes and task types differing only in case | Folded, like statuses and names | `PAY-1` and `pay-1` are one task; paying twice leaves nothing in `excluded` to notice |
+| A roster naming the same person twice | Refused outright | Merging assumes they are one person, keeping both assumes they are two; either guess pays the wrong amount silently |
+| Timestamps | Must start with an ISO date, and are anchored in UTC when they carry no offset | `01/07/2026` is read in US order and `yesterday` resolves against the clock; without the UTC anchor the same file pays differently on different machines |
 | Arbitrary months | Any valid `YYYY-MM` is computed | The same code path then proves 1 July is inside and 1 August is not |
 | Rounding | Money to cents once, at the end; points stay fractional | |
 
@@ -229,6 +246,7 @@ backend/
 frontend/
   lib/payroll.ts    response types and the validation that earns them
   lib/sort.ts       sorting as a pure function, tested without a DOM
+  lib/format.ts     money always to the cent, points only when they have one
   components/       the table and the exclusion panel
 openspec/changes/   what was proposed, and why, before it was built
 ```
@@ -240,7 +258,9 @@ Two things the code does deliberately, that are easy to mistake for oversights:
   implementations of one rule that can disagree.
 - **The response is validated, not cast.** `as PayrollResponse` would compile and would
   be a lie — a renamed backend field arrives as `undefined` and renders as a convincing
-  zero.
+  zero. Every field is checked, including `impact`: absent is legitimate (commit groups
+  carry no money), but present-and-reshaped throws rather than silently dropping the
+  figure the report is built around.
 
 ## Notes on the stack
 

@@ -10,10 +10,8 @@ use App\Model\Developer;
  * What the rules concluded about one task.
  *
  * A decision rather than a side effect: the filter answers, the calculator
- * records. That keeps the rules testable without an accumulator, and makes it
- * structurally impossible for one record to be classified twice — there is
- * exactly one decision per task, and the filter returns at the first rule that
- * matches.
+ * records. One decision per task, returned at the first rule that matches, so a
+ * record cannot be classified twice and the group counts stay summable.
  */
 final readonly class TaskDecision
 {
@@ -27,17 +25,16 @@ final readonly class TaskDecision
     }
 
     /**
-     * @param float $withheldPoints what the task would have been worth, so the
-     *                              report can say what the exclusion cost; zero
-     *                              when no estimate could be resolved at all
+     * @param float $withheldPoints what the task would have been worth; zero when
+     *                              no estimate could be resolved at all
      */
     public static function excluded(TaskExclusionReason $reason, float $withheldPoints = 0.0): self
     {
         return new self($reason, null, $withheldPoints, false, null);
     }
 
-    public static function paid(Developer $developer, ResolvedEstimate $estimate, ?string $warning): self
+    public static function paid(Developer $developer, float $points, bool $imputed, ?string $warning): self
     {
-        return new self(null, $developer, $estimate->points, $estimate->imputed, $warning);
+        return new self(null, $developer, $points, $imputed, $warning);
     }
 }

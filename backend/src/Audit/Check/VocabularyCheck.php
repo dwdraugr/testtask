@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Audit\Check;
 
-use App\Audit\DatasetCheck;
 use App\Audit\Finding;
 use App\Model\Dataset;
 use App\Payroll\DeveloperDirectory;
@@ -20,7 +19,7 @@ use function sprintf;
  * nobody made, and the difference between a considered rule and an accident
  * should not be invisible.
  */
-final readonly class VocabularyCheck implements DatasetCheck
+final readonly class VocabularyCheck
 {
     private const array KNOWN_STATUSES = [
         'done', 'closed', 'resolved', 'complete', 'completed',
@@ -29,6 +28,9 @@ final readonly class VocabularyCheck implements DatasetCheck
         'in progress', 'in review', 'review', 'testing', 'blocked', 'reopened',
     ];
 
+    /**
+     * @return list<Finding>
+     */
     public function run(Dataset $dataset, DeveloperDirectory $directory, ?string $month): array
     {
         $unknown = [];

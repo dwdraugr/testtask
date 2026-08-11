@@ -21,6 +21,11 @@ node_modules/
 # Tooling
 .knip-cache/
 
+# Agent scaffolding — local tooling, not part of the submission.
+.claude/
+frontend/AGENTS.md
+frontend/CLAUDE.md
+
 # OS / editors
 .DS_Store
 Thumbs.db
