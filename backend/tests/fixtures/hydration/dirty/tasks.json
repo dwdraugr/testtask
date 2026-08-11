@@ -1,0 +1,47 @@
+[
+  {
+    "key": "PAY-10",
+    "project": "PAY",
+    "type": "Task",
+    "status": "Done",
+    "estimate": 5,
+    "assignee": "Иван Петров",
+    "inProgressAt": "2026-07-02T09:00:00Z",
+    "resolvedAt": "2026-07-05T17:30:00Z"
+  },
+  {
+    "key": "PAY-11",
+    "project": "PAY",
+    "type": "Task",
+    "estimate": 3,
+    "assignee": "Иван Петров",
+    "resolvedAt": "2026-07-07T12:00:00Z"
+  },
+  {
+    "key": "PAY-12",
+    "project": "PAY",
+    "type": "Bug",
+    "status": "Done",
+    "estimate": "not a number",
+    "assignee": "Иван Петров",
+    "resolvedAt": "2026-07-08T12:00:00Z"
+  },
+  {
+    "key": "PAY-13",
+    "project": "PAY",
+    "type": "Bug",
+    "status": "Done",
+    "estimate": 2,
+    "assignee": "Иван Петров",
+    "resolvedAt": "yesterday afternoon"
+  },
+  {
+    "key": "PAY-14",
+    "project": "PAY",
+    "type": "Task",
+    "status": "Done",
+    "estimate": 8,
+    "assignee": "Иван Петров",
+    "resolvedAt": "2026-07-09T12:00:00Z"
+  }
+]

@@ -1,0 +1,18 @@
+[
+  {
+    "sha": "a1b2c3d",
+    "author": "ipetrov",
+    "repo": "payroll",
+    "branch": "main",
+    "date": "2026-07-05T12:00:00Z",
+    "message": "Fix rounding in totals"
+  },
+  {
+    "sha": "e4f5a6b",
+    "author": "msokolova",
+    "repo": "payroll",
+    "branch": "feature/report",
+    "date": "2026-07-06T23:40:00-05:00",
+    "message": "Add exclusion report"
+  }
+]

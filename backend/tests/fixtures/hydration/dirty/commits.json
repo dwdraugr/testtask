@@ -1,0 +1,25 @@
+[
+  {
+    "sha": "c0ffee1",
+    "author": "ipetrov",
+    "repo": "payroll",
+    "branch": "main",
+    "date": "2026-07-05T12:00:00Z",
+    "message": "Good commit"
+  },
+  {
+    "sha": "badd47e",
+    "author": "ipetrov",
+    "repo": "payroll",
+    "branch": "main",
+    "date": null,
+    "message": "Commit with no date"
+  },
+  {
+    "author": "ipetrov",
+    "repo": "payroll",
+    "branch": "main",
+    "date": "2026-07-06T12:00:00Z",
+    "message": "Commit with no sha"
+  }
+]
