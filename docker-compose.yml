@@ -1,0 +1,36 @@
+# Both apps, one command, no local PHP or Node required.
+#
+#   docker compose up --build
+#   open http://localhost:3000
+#
+# No database: the three JSON files are the data, and they are mounted so a real
+# dataset can be dropped in without rebuilding anything.
+
+services:
+  backend:
+    build:
+      context: ./backend
+    ports:
+      - "8000:8000"
+    volumes:
+      # Read-only on purpose. The service never writes to its source data, and
+      # saying so here means a mistake cannot corrupt the files a reviewer
+      # supplied.
+      - ./backend/data:/app/data:ro
+    environment:
+      APP_ENV: prod
+      APP_DEBUG: "0"
+      APP_DATA_DIR: /app/data
+
+  frontend:
+    build:
+      context: ./frontend
+    ports:
+      - "3000:3000"
+    environment:
+      # The page renders on the server, inside this container, so the API is
+      # reached by service name rather than through the browser's localhost.
+      API_URL: http://backend:8000
+    depends_on:
+      backend:
+        condition: service_healthy
