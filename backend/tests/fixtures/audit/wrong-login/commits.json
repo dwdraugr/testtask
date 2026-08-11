@@ -1,0 +1,18 @@
+[
+  {
+    "sha": "a1b2c3d",
+    "author": "Иван Петров",
+    "repo": "payroll",
+    "branch": "main",
+    "date": "2026-07-05T12:00:00Z",
+    "message": "Author recorded as a display name, not a git login"
+  },
+  {
+    "sha": "e4f5a6b",
+    "author": "Мария Соколова",
+    "repo": "payroll",
+    "branch": "main",
+    "date": "2026-07-06T12:00:00Z",
+    "message": "Same again"
+  }
+]

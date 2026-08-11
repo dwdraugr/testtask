@@ -4,43 +4,76 @@ declare(strict_types=1);
 
 namespace App\Json;
 
-use function array_key_exists;
-
 use DateTimeImmutable;
 use DateTimeZone;
 use Exception;
 
+use function in_array;
+use function is_bool;
 use function is_float;
 use function is_int;
 use function is_string;
 use function sprintf;
+use function strlen;
 
 /**
  * Typed accessors over one decoded record.
  *
  * Every getter either returns the declared type or throws, so a hydrated model
  * can never hold a field the source did not actually provide in the right
- * shape. Field names are read leniently — trimmed strings, numeric strings
- * accepted as numbers — because a tracker export writing `"5"` instead of `5`
- * is a formatting quirk, not a reason to withhold someone's pay.
+ * shape. Values are read leniently — trimmed strings, numeric strings accepted
+ * as numbers — because a tracker export writing `"5"` instead of `5` is a
+ * formatting quirk, not a reason to withhold someone's pay.
+ *
+ * Field names come from a FieldMap rather than being hard-coded, and every
+ * accommodation the reader makes is announced through ReadObservations.
  */
 final readonly class RecordReader
 {
     /**
      * @param array<array-key, mixed> $data
      */
-    public function __construct(private array $data)
-    {
+    public function __construct(
+        private array $data,
+        private FieldMap $map,
+        private ReadObservations $observations,
+    ) {
     }
 
     /**
-     * Best-effort identifier for error reporting, taken from the first key that
-     * holds a usable scalar. Used to name a record that failed to hydrate.
+     * Records every key in this record that no field of ours consumes.
+     *
+     * Called once per record by the data source. This is the only thing that
+     * notices an export using names we have never heard of, which otherwise
+     * produces no error at all — just missing values that look like absent data.
      */
-    public function identify(string ...$keys): string
+    public function scanUnrecognisedFields(): void
     {
-        foreach ($keys as $key) {
-            $value = $this->data[$key] ?? null;
+        $known = $this->map->knownNames();
+
+        foreach ($this->data as $name => $value) {
+            if (!is_string($name) || in_array($name, $known, true)) {
+                continue;
+            }
+
+            $this->observations->unrecognisedField($name, $this->describe($value));
+        }
+    }
+
+    /**
+     * Best-effort identifier for error reporting, taken from the first canonical
+     * field that holds a usable scalar.
+     */
+    public function identify(string ...$canonicals): string
+    {
+        foreach ($canonicals as $canonical) {
+            $name = $this->map->resolve($canonical, $this->data);
+
+            if (null === $name) {
+                continue;
+            }
+
+            $value = $this->data[$name];
 
             if (is_string($value) && '' !== trim($value)) {
                 return trim($value);
@@ -57,12 +90,12 @@ final readonly class RecordReader
     /**
      * @throws MalformedRecordException
      */
-    public function requiredString(string $key): string
+    public function requiredString(string $canonical): string
     {
-        $value = $this->optionalString($key);
+        $value = $this->optionalString($canonical);
 
         if (null === $value) {
-            throw new MalformedRecordException(sprintf('field "%s" is required and must be a non-empty string', $key));
+            throw new MalformedRecordException(sprintf('field "%s" is required and must be a non-empty string', $canonical));
         }
 
         return $value;
@@ -73,20 +106,16 @@ final readonly class RecordReader
      *
      * @throws MalformedRecordException when present but not a string
      */
-    public function optionalString(string $key): ?string
+    public function optionalString(string $canonical): ?string
     {
-        if (!array_key_exists($key, $this->data)) {
-            return null;
-        }
-
-        $value = $this->data[$key];
+        $value = $this->read($canonical);
 
         if (null === $value) {
             return null;
         }
 
         if (!is_string($value)) {
-            throw new MalformedRecordException(sprintf('field "%s" must be a string, %s given', $key, get_debug_type($value)));
+            throw new MalformedRecordException(sprintf('field "%s" must be a string, %s given', $canonical, get_debug_type($value)));
         }
 
         $trimmed = trim($value);
@@ -99,13 +128,9 @@ final readonly class RecordReader
      *
      * @throws MalformedRecordException when present but not numeric
      */
-    public function optionalFloat(string $key): ?float
+    public function optionalFloat(string $canonical): ?float
     {
-        if (!array_key_exists($key, $this->data)) {
-            return null;
-        }
-
-        $value = $this->data[$key];
+        $value = $this->read($canonical);
 
         if (null === $value) {
             return null;
@@ -127,26 +152,29 @@ final readonly class RecordReader
             }
         }
 
-        throw new MalformedRecordException(sprintf('field "%s" must be a number, %s given', $key, get_debug_type($value)));
+        throw new MalformedRecordException(sprintf('field "%s" must be a number, %s given', $canonical, get_debug_type($value)));
     }
 
     /**
      * Like optionalFloat, but collapses anything non-numeric to null instead of
-     * rejecting the record.
+     * rejecting the record — and says so.
      *
-     * Used for the story-point estimate, where the spec says an unusable value
-     * is imputed from the type's median. Losing the whole task over a garbled
-     * estimate would withhold pay for work that was demonstrably done; losing
-     * only the estimate costs nothing, because there is a rule for that case.
+     * Used for the story-point estimate, where the spec imputes a median for an
+     * unusable value. Losing the whole task over a garbled estimate would
+     * withhold pay for work that was demonstrably done; losing only the estimate
+     * costs nothing, because there is a rule for that case. The observation is
+     * what keeps that from being a silent decision.
      *
-     * Fields where a bad number really is a defect — a salary, say — use the
-     * strict accessors above.
+     * Fields where a bad number really is a defect — a salary — use the strict
+     * accessors above.
      */
-    public function numericOrNull(string $key): ?float
+    public function numericOrNull(string $canonical, string $recordId): ?float
     {
         try {
-            return $this->optionalFloat($key);
-        } catch (MalformedRecordException) {
+            return $this->optionalFloat($canonical);
+        } catch (MalformedRecordException $e) {
+            $this->observations->coerced($canonical, $e->getMessage(), $recordId);
+
             return null;
         }
     }
@@ -154,12 +182,12 @@ final readonly class RecordReader
     /**
      * @throws MalformedRecordException
      */
-    public function requiredFloat(string $key): float
+    public function requiredFloat(string $canonical): float
     {
-        $value = $this->optionalFloat($key);
+        $value = $this->optionalFloat($canonical);
 
         if (null === $value) {
-            throw new MalformedRecordException(sprintf('field "%s" is required and must be a number', $key));
+            throw new MalformedRecordException(sprintf('field "%s" is required and must be a number', $canonical));
         }
 
         return $value;
@@ -171,9 +199,9 @@ final readonly class RecordReader
      *
      * @throws MalformedRecordException when present but unparseable
      */
-    public function optionalTimestamp(string $key): ?DateTimeImmutable
+    public function optionalTimestamp(string $canonical): ?DateTimeImmutable
     {
-        $raw = $this->optionalString($key);
+        $raw = $this->optionalString($canonical);
 
         if (null === $raw) {
             return null;
@@ -182,7 +210,7 @@ final readonly class RecordReader
         try {
             $parsed = new DateTimeImmutable($raw);
         } catch (Exception $e) {
-            throw new MalformedRecordException(sprintf('field "%s" is not a valid timestamp: "%s"', $key, $raw), previous: $e);
+            throw new MalformedRecordException(sprintf('field "%s" is not a valid timestamp: "%s"', $canonical, $raw), previous: $e);
         }
 
         return $parsed->setTimezone(new DateTimeZone('UTC'));
@@ -191,14 +219,73 @@ final readonly class RecordReader
     /**
      * @throws MalformedRecordException
      */
-    public function requiredTimestamp(string $key): DateTimeImmutable
+    public function requiredTimestamp(string $canonical): DateTimeImmutable
     {
-        $value = $this->optionalTimestamp($key);
+        $value = $this->optionalTimestamp($canonical);
 
         if (null === $value) {
-            throw new MalformedRecordException(sprintf('field "%s" is required and must be a timestamp', $key));
+            throw new MalformedRecordException(sprintf('field "%s" is required and must be a timestamp', $canonical));
         }
 
         return $value;
+    }
+
+    /**
+     * Resolves a canonical field to its value, recording which name supplied it
+     * and flagging the case where two accepted names disagree.
+     */
+    private function read(string $canonical): mixed
+    {
+        $name = $this->map->resolve($canonical, $this->data);
+
+        if (null === $name) {
+            return null;
+        }
+
+        $this->observations->aliasResolved($canonical, $name);
+
+        $value = $this->data[$name];
+
+        $this->reportDisagreement($canonical, $name, $value);
+
+        return $value;
+    }
+
+    /**
+     * A record carrying both `estimate` and `story_points` with the same value
+     * is harmless duplication. Carrying them with different values means the
+     * export is ambiguous, and picking one silently is a coin toss with
+     * somebody's salary.
+     */
+    private function reportDisagreement(string $canonical, string $winner, mixed $winningValue): void
+    {
+        $disagreeing = [];
+
+        foreach ($this->map->competingNames($canonical, $this->data) as $other) {
+            if ($this->data[$other] !== $winningValue) {
+                $disagreeing[] = $other;
+            }
+        }
+
+        if ([] !== $disagreeing) {
+            $this->observations->ambiguousField(
+                $canonical,
+                [$winner, ...$disagreeing],
+                $this->identify('key', 'sha', 'name', 'login'),
+            );
+        }
+    }
+
+    private function describe(mixed $value): string
+    {
+        if (is_string($value)) {
+            return strlen($value) > 40 ? substr($value, 0, 37).'...' : $value;
+        }
+
+        if (is_int($value) || is_float($value) || is_bool($value)) {
+            return var_export($value, true);
+        }
+
+        return get_debug_type($value);
     }
 }

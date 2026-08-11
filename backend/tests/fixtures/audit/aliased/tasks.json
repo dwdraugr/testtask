@@ -1,0 +1,20 @@
+[
+  {
+    "issueKey": "PAY-1",
+    "project": "PAY",
+    "issueType": "Task",
+    "state": "Done",
+    "story_points": 5,
+    "assigned_to": "Иван Петров",
+    "closed_at": "2026-07-05T17:30:00Z"
+  },
+  {
+    "issueKey": "PAY-2",
+    "project": "PAY",
+    "issueType": "Bug",
+    "state": "Done",
+    "story_points": 3,
+    "assigned_to": "Мария Соколова",
+    "closed_at": "2026-07-09T12:00:00Z"
+  }
+]

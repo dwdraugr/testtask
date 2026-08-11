@@ -4,10 +4,13 @@ declare(strict_types=1);
 
 namespace App\Repository;
 
+use App\Json\FieldMap;
 use App\Json\JsonDecoder;
 use App\Json\MalformedRecordException;
+use App\Json\ReadObservations;
 use App\Json\RecordReader;
 use App\Json\SourceFileException;
+use App\Json\SourceObservations;
 use App\Model\Commit;
 use App\Model\Dataset;
 use App\Model\Developer;
@@ -20,9 +23,10 @@ use function sprintf;
 /**
  * Reads the three source files and hydrates them into typed models.
  *
- * This is the project's only boundary against unchecked input. Field names live
- * here and nowhere else, so pointing the calculation at a differently-keyed
- * export is a change to this class alone.
+ * This is the project's only boundary against unchecked input. Field names come
+ * from FieldMap, so an export using different names is accommodated rather than
+ * silently read as empty — and every accommodation is recorded, because an
+ * unannounced one is how a payroll comes out wrong without anyone noticing.
  *
  * A record that fails hydration becomes a MalformedRecord rather than an
  * exception — except in devs.json, where a broken row would silently drop a
@@ -42,13 +46,20 @@ final readonly class JsonDataSource
      */
     public function load(): Dataset
     {
+        $observations = new SourceObservations(
+            new ReadObservations(),
+            new ReadObservations(),
+            new ReadObservations(),
+        );
+
         $malformed = [];
 
         return new Dataset(
-            $this->loadDevelopers(),
-            $this->loadTasks($malformed),
-            $this->loadCommits($malformed),
+            $this->loadDevelopers($observations->developers),
+            $this->loadTasks($observations->tasks, $malformed),
+            $this->loadCommits($observations->commits, $malformed),
             $malformed,
+            $observations,
         );
     }
 
@@ -57,12 +68,14 @@ final readonly class JsonDataSource
      *
      * @throws SourceFileException
      */
-    private function loadDevelopers(): array
+    private function loadDevelopers(ReadObservations $observations): array
     {
+        $map = FieldMap::forDevelopers();
         $developers = [];
 
         foreach ($this->decoder->decodeRecords($this->path('devs.json')) as $index => $record) {
-            $reader = new RecordReader($record);
+            $reader = new RecordReader($record, $map, $observations);
+            $reader->scanUnrecognisedFields();
 
             try {
                 $developers[] = new Developer(
@@ -71,8 +84,9 @@ final readonly class JsonDataSource
                     $reader->requiredFloat('fixed'),
                 );
             } catch (MalformedRecordException $e) {
-                // Deliberately fatal. A dropped task costs one payment; a dropped
-                // developer costs a whole salary and leaves no row to notice.
+                // Deliberately fatal. A dropped task costs one payment and
+                // leaves a visible exclusion; a dropped developer costs a whole
+                // salary and leaves no row to notice.
                 throw new SourceFileException(sprintf('devs.json record %d ("%s") is unusable: %s', $index, $reader->identify('name', 'login'), $e->getMessage()), previous: $e);
             }
         }
@@ -87,12 +101,15 @@ final readonly class JsonDataSource
      *
      * @throws SourceFileException
      */
-    private function loadTasks(array &$malformed): array
+    private function loadTasks(ReadObservations $observations, array &$malformed): array
     {
+        $map = FieldMap::forTasks();
         $tasks = [];
 
         foreach ($this->decoder->decodeRecords($this->path('tasks.json')) as $record) {
-            $reader = new RecordReader($record);
+            $reader = new RecordReader($record, $map, $observations);
+            $reader->scanUnrecognisedFields();
+            $id = $reader->identify('key');
 
             try {
                 $tasks[] = new Task(
@@ -100,13 +117,13 @@ final readonly class JsonDataSource
                     $reader->requiredString('project'),
                     $reader->requiredString('type'),
                     $reader->requiredString('status'),
-                    $reader->numericOrNull('estimate'),
+                    $reader->numericOrNull('estimate', $id),
                     $reader->optionalString('assignee'),
                     $reader->optionalTimestamp('inProgressAt'),
                     $reader->optionalTimestamp('resolvedAt'),
                 );
             } catch (MalformedRecordException $e) {
-                $malformed[] = new MalformedRecord(RecordSource::Tasks, $reader->identify('key'), $e->getMessage());
+                $malformed[] = new MalformedRecord(RecordSource::Tasks, $id, $e->getMessage());
             }
         }
 
@@ -120,12 +137,14 @@ final readonly class JsonDataSource
      *
      * @throws SourceFileException
      */
-    private function loadCommits(array &$malformed): array
+    private function loadCommits(ReadObservations $observations, array &$malformed): array
     {
+        $map = FieldMap::forCommits();
         $commits = [];
 
         foreach ($this->decoder->decodeRecords($this->path('commits.json')) as $record) {
-            $reader = new RecordReader($record);
+            $reader = new RecordReader($record, $map, $observations);
+            $reader->scanUnrecognisedFields();
 
             try {
                 $commits[] = new Commit(

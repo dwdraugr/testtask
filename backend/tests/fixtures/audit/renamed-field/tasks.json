@@ -1,0 +1,20 @@
+[
+  {
+    "key": "PAY-1",
+    "project": "PAY",
+    "type": "Task",
+    "status": "Done",
+    "effort": 5,
+    "assignee": "Иван Петров",
+    "resolvedAt": "2026-07-05T17:30:00Z"
+  },
+  {
+    "key": "PAY-2",
+    "project": "PAY",
+    "type": "Bug",
+    "status": "Done",
+    "effort": 3,
+    "assignee": "Иван Петров",
+    "resolvedAt": "2026-07-09T12:00:00Z"
+  }
+]

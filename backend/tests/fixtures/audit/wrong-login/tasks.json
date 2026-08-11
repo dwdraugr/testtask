@@ -1,0 +1,32 @@
+[
+  {
+    "key": "PAY-1",
+    "project": "PAY",
+    "type": "Task",
+    "status": "Done",
+    "estimate": 5,
+    "assignee": "Иван Петров",
+    "inProgressAt": "2026-07-02T09:00:00Z",
+    "resolvedAt": "2026-07-05T17:30:00Z"
+  },
+  {
+    "key": "PAY-2",
+    "project": "PAY",
+    "type": "Bug",
+    "status": "Done",
+    "estimate": "3",
+    "assignee": "Мария Соколова",
+    "inProgressAt": "2026-07-06T10:00:00Z",
+    "resolvedAt": "2026-07-31T23:00:00+03:00"
+  },
+  {
+    "key": "PAY-3",
+    "project": "PAY",
+    "type": "Task",
+    "status": "In Progress",
+    "estimate": null,
+    "assignee": "Иван Петров",
+    "inProgressAt": "2026-07-20T08:00:00Z",
+    "resolvedAt": null
+  }
+]
