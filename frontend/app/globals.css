@@ -1,0 +1,63 @@
+/*
+ * One stylesheet, plain class names, no CSS modules.
+ *
+ * CSS module objects are typed as index signatures, which collides with the
+ * noPropertyAccessFromIndexSignature flag that keeps API payloads honest. That
+ * flag is worth far more than scoped class names on a single-screen app.
+ */
+
+:root {
+  --bg: #ffffff;
+  --fg: #16181d;
+  --muted: #6a7180;
+  --line: #e3e6ea;
+  --accent: #2b5fd9;
+  --warn-bg: #fff7ed;
+  --warn-line: #f5d5ae;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14161a;
+    --fg: #e9ecf1;
+    --muted: #98a0ae;
+    --line: #2a2e36;
+    --accent: #7aa2f7;
+    --warn-bg: #2a2118;
+    --warn-line: #4d3c27;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+main {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 32px 24px 96px;
+}
+
+h1 {
+  font-size: 22px;
+  margin: 0 0 4px;
+}

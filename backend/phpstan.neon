@@ -1,0 +1,64 @@
+# Static analysis AND mess detection live here.
+#
+# phpmd was the original plan for the mess-detection half, but it has no version
+# that runs on this stack: pdepend 2.16 (its parser) caps at
+# symfony/dependency-injection ^7, so composer silently drops to pdepend 2.2 and
+# dies on Symfony 8's ExtensionInterface::load(): void. The release phar carries
+# the same pdepend plus a pile of PHP 8.5 deprecations. Rather than keep a second
+# vendor tree alive for one tool, its rulesets are covered here:
+#
+#   codesize   -> tomasvotruba/cognitive-complexity
+#   cleancode  -> shipmonk/phpstan-rules + phpstan-strict-rules
+#   unusedcode -> phpstan's own dead-code detection
+#   design     -> shipmonk/phpstan-rules
+parameters:
+    level: 10
+    paths:
+        - src
+        - tests
+        - bin
+
+    tmpDir: var/phpstan
+
+    symfony:
+        containerXmlPath: var/cache/dev/App_KernelDevDebugContainer.xml
+
+    # Analogue of "no mixed crosses a boundary": every signature must be typed.
+    type_coverage:
+        return_type: 100
+        param_type: 100
+        property_type: 100
+        constant_type: 100
+        declare: 100
+
+    cognitive_complexity:
+        class: 40
+        function: 12
+
+    # Guard rails for a payroll calculator: no leftover debugging, no loose
+    # float formatting, no silent error suppression.
+    disallowedFunctionCalls:
+        -
+            function:
+                - 'var_dump()'
+                - 'print_r()'
+                - 'dump()'
+                - 'dd()'
+            message: 'use assertions or a logger instead of debug output'
+        -
+            function: 'json_decode()'
+            message: 'decode through JsonDecoder so malformed input becomes an exclusion, not a crash'
+            allowIn:
+                - src/Json/JsonDecoder.php
+                - tests/*
+
+    shipmonkRules:
+        enforceReadonlyPublicProperty:
+            enabled: true
+        forbidCheckedExceptionInCallable:
+            enabled: false
+        forbidUnsafeArrayKey:
+            enabled: false
+        classSuffixNaming:
+            superclassToSuffixMapping:
+                PHPUnit\Framework\TestCase: Test

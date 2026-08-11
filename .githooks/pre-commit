@@ -1,0 +1,65 @@
+#!/usr/bin/env bash
+#
+# Quality gate. Formatting is already fixed automatically after every edit, so
+# this hook only runs the slow, opinion-forming tools: static analysis, mess
+# detection and dead-code detection. On the PHP side all three live inside
+# phpstan (see the note at the top of backend/phpstan.neon).
+#
+# Each stack is skipped when nothing of its own is staged — editing a .tsx must
+# not cost a phpstan run.
+#
+# Enable with: git config core.hooksPath .githooks
+
+set -uo pipefail
+
+REPO_ROOT="$(git rev-parse --show-toplevel)"
+cd "$REPO_ROOT" || exit 1
+
+STAGED="$(git diff --cached --name-only --diff-filter=ACMR)"
+[ -z "$STAGED" ] && exit 0
+
+FAILED=()
+
+run() {
+    local label="$1"
+    shift
+    printf '\n\033[1m→ %s\033[0m\n' "$label"
+    if ! "$@"; then
+        FAILED+=("$label")
+    fi
+}
+
+# ---------------------------------------------------------------- backend ----
+if grep -qE '^backend/.*\.php$' <<<"$STAGED"; then
+    cd "$REPO_ROOT/backend" || exit 1
+
+    # phpstan-symfony reads the compiled container; without it the Symfony
+    # extension degrades silently and stops resolving services.
+    php bin/console cache:warmup --env=dev --quiet 2>/dev/null
+
+    run "php-cs-fixer" vendor/bin/php-cs-fixer check --diff --show-progress=none
+    run "phpstan" vendor/bin/phpstan analyse --no-progress --memory-limit=1G
+
+    cd "$REPO_ROOT" || exit 1
+fi
+
+# --------------------------------------------------------------- frontend ----
+if grep -qE '^frontend/.*\.(ts|tsx|mts|json|css)$' <<<"$STAGED"; then
+    cd "$REPO_ROOT/frontend" || exit 1
+
+    run "prettier" npm run --silent format:check
+    run "tsc" npm run --silent typecheck
+    run "eslint" npm run --silent lint
+    run "knip" npm run --silent knip
+
+    cd "$REPO_ROOT" || exit 1
+fi
+
+if [ ${#FAILED[@]} -gt 0 ]; then
+    printf '\n\033[31mCommit blocked. Failing checks: %s\033[0m\n' "${FAILED[*]}"
+    printf 'Fix them, or re-run with --no-verify if you know what you are doing.\n'
+    exit 1
+fi
+
+printf '\n\033[32mAll quality checks passed.\033[0m\n'
+exit 0
