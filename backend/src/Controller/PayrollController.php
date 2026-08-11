@@ -8,7 +8,6 @@ use App\Payroll\InvalidPeriodException;
 use App\Payroll\PayrollCalculator;
 use App\Payroll\Period;
 use App\Reader\JsonDataSource;
-use App\Reader\JsonDecoder;
 use App\Reader\SourceFileException;
 
 use function is_string;
@@ -28,9 +27,8 @@ use Symfony\Component\Routing\Attribute\Route;
 final class PayrollController
 {
     public function __construct(
-        private readonly JsonDecoder $decoder,
+        private readonly JsonDataSource $source,
         private readonly PayrollCalculator $calculator,
-        private readonly string $dataDir,
     ) {
     }
 
@@ -53,7 +51,7 @@ final class PayrollController
         }
 
         try {
-            $dataset = new JsonDataSource($this->decoder, $this->dataDir)->load();
+            $dataset = $this->source->load();
         } catch (SourceFileException $e) {
             // A file that will not load is an operational fault, not a bad
             // request. Reporting it as one would send the caller looking for a

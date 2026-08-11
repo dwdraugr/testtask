@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Fixtures;
 
+use App\Response\Amount;
+
 use function sprintf;
 
 /**
@@ -63,7 +65,7 @@ final readonly class GroundTruthWriter
         ksort($medians);
 
         foreach ($medians as $type => $median) {
-            $rows[] = sprintf('| %s | %s |', $type, $this->number($median));
+            $rows[] = sprintf('| %s | %s |', $type, Amount::points($median));
         }
 
         $rows[] = '| Chore | *none — no Chore task carries a usable estimate* |';
@@ -92,10 +94,10 @@ final readonly class GroundTruthWriter
                 '| %s | %d | %s | %s | %s | %s | %d | %d |',
                 $developer->name,
                 $developer->tasks,
-                $this->number($developer->points),
-                $this->money($developer->piece),
-                $this->money($developer->fixed),
-                $this->money($developer->total),
+                Amount::points($developer->points),
+                Amount::money($developer->piece),
+                Amount::money($developer->fixed),
+                Amount::money($developer->total),
                 $developer->activeDays,
                 $developer->commits,
             );
@@ -110,10 +112,10 @@ final readonly class GroundTruthWriter
         $rows[] = sprintf(
             '| **Totals** | **%d** | **%s** | **%s** | **%s** | **%s** | | |',
             $totals['tasks'],
-            $this->number($totals['points']),
-            $this->money(round($totals['piece'], 2)),
-            $this->money(round($totals['fixed'], 2)),
-            $this->money(round($totals['total'], 2)),
+            Amount::points($totals['points']),
+            Amount::money(round($totals['piece'], 2)),
+            Amount::money(round($totals['fixed'], 2)),
+            Amount::money(round($totals['total'], 2)),
         );
 
         return implode("\n", [
@@ -231,7 +233,7 @@ final readonly class GroundTruthWriter
             return sprintf('excluded — `%s`', $task->reason ?? '?');
         }
 
-        $paid = sprintf('paid %s points to %s', $this->number($task->points ?? 0.0), $task->owner ?? '?');
+        $paid = sprintf('paid %s points to %s', Amount::points($task->points ?? 0.0), $task->owner ?? '?');
 
         if ($task->imputed) {
             $paid .= ' (imputed)';
@@ -281,15 +283,5 @@ final readonly class GroundTruthWriter
         }
 
         return [] === $rows ? ['| *none* | 0 |'] : $rows;
-    }
-
-    private function number(float $value): string
-    {
-        return $value === floor($value) ? (string) (int) $value : rtrim(rtrim(number_format($value, 2, '.', ''), '0'), '.');
-    }
-
-    private function money(float $value): string
-    {
-        return '$'.number_format($value, 2, '.', ',');
     }
 }

@@ -25,6 +25,10 @@ use App\Record\Dataset;
  */
 final readonly class DatasetAudit
 {
+    public function __construct(private float $ratePerPoint)
+    {
+    }
+
     /**
      * @return list<Finding>
      */
@@ -36,7 +40,7 @@ final readonly class DatasetAudit
             ...new FieldNameCheck()->run($dataset, $directory, $month),
             ...new VocabularyCheck()->run($dataset, $directory, $month),
             ...new RosterCheck()->run($dataset, $directory, $month),
-            ...new ShapeCheck()->run($dataset, $directory, $month),
+            ...new ShapeCheck($this->ratePerPoint)->run($dataset, $directory, $month),
         ];
 
         usort($findings, static fn (Finding $a, Finding $b): int => self::weight($a->level) <=> self::weight($b->level));

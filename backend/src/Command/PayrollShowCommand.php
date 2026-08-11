@@ -10,6 +10,7 @@ use App\Payroll\Period;
 use App\Reader\JsonDataSource;
 use App\Reader\JsonDecoder;
 use App\Reader\SourceFileException;
+use App\Response\Amount;
 use App\Response\DeveloperRow;
 use App\Response\ReasonGroup;
 
@@ -77,10 +78,10 @@ final class PayrollShowCommand extends Command
                 [
                     '<options=bold>Totals</>',
                     (string) $result->totals->tasks,
-                    $this->number($result->totals->points),
-                    $this->money($result->totals->piece),
-                    $this->money($result->totals->fixed),
-                    '<options=bold>'.$this->money($result->totals->total).'</>',
+                    Amount::points($result->totals->points),
+                    Amount::money($result->totals->piece),
+                    Amount::money($result->totals->fixed),
+                    '<options=bold>'.Amount::money($result->totals->total).'</>',
                     '',
                     '',
                 ],
@@ -107,10 +108,10 @@ final class PayrollShowCommand extends Command
         return [
             $developer->name,
             (string) $developer->tasks,
-            $this->number($developer->points),
-            $this->money($developer->piece),
-            $this->money($developer->fixed),
-            $this->money($developer->total),
+            Amount::points($developer->points),
+            Amount::money($developer->piece),
+            Amount::money($developer->fixed),
+            Amount::money($developer->total),
             (string) $developer->activeDays,
             (string) $developer->commits,
         ];
@@ -143,7 +144,7 @@ final class PayrollShowCommand extends Command
                 '  <info>%-32s</info> %3d%s',
                 $group->code,
                 count($group->items),
-                null === $group->amount ? '' : sprintf(' — %s withheld', $this->money($group->amount)),
+                null === $group->amount ? '' : sprintf(' — %s withheld', Amount::money($group->amount)),
             ));
         }
     }
@@ -153,15 +154,5 @@ final class PayrollShowCommand extends Command
         $value = $input->getOption($name);
 
         return is_string($value) && '' !== $value ? $value : $default;
-    }
-
-    private function number(float $value): string
-    {
-        return $value === floor($value) ? (string) (int) $value : rtrim(rtrim(number_format($value, 2, '.', ''), '0'), '.');
-    }
-
-    private function money(float $value): string
-    {
-        return '$'.number_format($value, 2, '.', ',');
     }
 }

@@ -39,6 +39,7 @@ final class PayrollAuditCommand extends Command
     public function __construct(
         private readonly JsonDecoder $decoder,
         private readonly string $dataDir,
+        private readonly float $ratePerPoint,
     ) {
         parent::__construct();
     }
@@ -68,7 +69,7 @@ final class PayrollAuditCommand extends Command
             return Command::FAILURE;
         }
 
-        $findings = new DatasetAudit()->run($dataset, $month);
+        $findings = new DatasetAudit($this->ratePerPoint)->run($dataset, $month);
 
         if ([] === $findings) {
             $io->success('Nothing surprising. The files read the way the calculation expects.');

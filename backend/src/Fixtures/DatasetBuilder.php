@@ -29,6 +29,12 @@ use function sprintf;
  */
 final readonly class DatasetBuilder
 {
+    /**
+     * Deliberately restated rather than read from configuration. This is the
+     * second, independent computation of the expected figures; taking the rate
+     * from the same place the calculator does would couple the check to what it
+     * checks.
+     */
     private const float RATE_PER_POINT = 25.0;
 
     public function __construct(private SeededRandom $random)

@@ -8,6 +8,7 @@ use App\Audit\Finding;
 use App\Payroll\DeveloperDirectory;
 use App\Record\Dataset;
 use App\Record\MalformedRecord;
+use App\Response\Amount;
 
 use function array_slice;
 use function count;
@@ -22,6 +23,10 @@ use function sprintf;
  */
 final readonly class ShapeCheck
 {
+    public function __construct(private float $ratePerPoint)
+    {
+    }
+
     /** Past this share of unreadable records, the format itself is suspect. */
     private const float MALFORMED_SHARE_LIMIT = 0.25;
 
@@ -30,8 +35,6 @@ final readonly class ShapeCheck
 
     /** ...but only once it is large enough for the multiple to mean anything. */
     private const float OUTLIER_FLOOR = 40.0;
-
-    private const float RATE_PER_POINT = 25.0;
 
     /**
      * @return list<Finding>
@@ -71,12 +74,12 @@ final readonly class ShapeCheck
 
             if ($estimate >= self::OUTLIER_FLOOR && $estimate > $median * self::OUTLIER_MULTIPLE) {
                 $outliers[] = sprintf(
-                    '%s — %s points against a %s median for "%s", worth $%s',
+                    '%s — %s points against a %s median for "%s", worth %s',
                     $task->key,
-                    rtrim(rtrim(number_format($estimate, 2, '.', ''), '0'), '.'),
-                    rtrim(rtrim(number_format($median, 2, '.', ''), '0'), '.'),
+                    Amount::points($estimate),
+                    Amount::points($median),
                     $task->type,
-                    number_format($estimate * self::RATE_PER_POINT, 2, '.', ','),
+                    Amount::money($estimate * $this->ratePerPoint),
                 );
             }
         }

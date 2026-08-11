@@ -22,6 +22,8 @@ use PHPUnit\Framework\TestCase;
 #[CoversClass(\App\Audit\Check\VocabularyCheck::class)]
 final class DatasetAuditTest extends TestCase
 {
+    private const float RATE = 25.0;
+
     /**
      * The failure this whole audit exists for.
      *
@@ -138,7 +140,7 @@ final class DatasetAuditTest extends TestCase
     {
         $source = new JsonDataSource(new JsonDecoder(), __DIR__.'/../fixtures/audit/'.$fixture);
 
-        return new DatasetAudit()->run($source->load(), $month);
+        return new DatasetAudit(self::RATE)->run($source->load(), $month);
     }
 
     /**
