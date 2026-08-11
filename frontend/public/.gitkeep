@@ -1,0 +1,5 @@
+Next.js serves everything in this directory at the site root.
+
+It is empty, and git does not track empty directories — without this file the
+Dockerfile's `COPY /app/public` fails on a fresh clone, which is exactly how it
+broke once already.

@@ -1,6 +1,6 @@
 # Expected result for the generated dataset
 
-> **This data is synthetic.** It was produced by `bin/generate-fixtures.php`, not
+> **This data is synthetic.** It was produced by `php bin/console payroll:generate-fixtures`, not
 > supplied with the assignment. It exists so the exclusion rules can be developed
 > and demonstrated against known defects. Replacing `backend/data/` with real files
 > requires no code change — but everything below stops applying, because these
@@ -13,7 +13,8 @@ including a wrong one.
 
 The honest limit of that argument: both implementations share an author, so a
 misreading of the assignment would survive this comparison unnoticed. The
-hand-written scenarios in `openspec/changes/*/specs/` are the guard against that.
+hand-written scenarios in `backend/tests/Payroll/` are the guard against that:
+every figure in them was worked out from the assignment text by hand.
 
 Period: **July 2026**, the half-open UTC interval
 `[2026-07-01T00:00:00Z, 2026-08-01T00:00:00Z)`. Rate: **$25** per story point.

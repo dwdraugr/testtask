@@ -76,7 +76,7 @@ final class JsonDataSourceTest extends TestCase
         self::assertSame('PAY-11', $taskFailures[0]->id);
         self::assertStringContainsString('status', $taskFailures[0]->detail);
         self::assertSame('PAY-13', $taskFailures[1]->id);
-        self::assertStringContainsString('timestamp', $taskFailures[1]->detail);
+        self::assertStringContainsString('ISO-8601', $taskFailures[1]->detail);
     }
 
     public function testUnparseableEstimateIsAMalformedFieldNotASilentZero(): void

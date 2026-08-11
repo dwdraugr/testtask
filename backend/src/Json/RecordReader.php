@@ -194,6 +194,18 @@ final readonly class RecordReader
     }
 
     /**
+     * Timestamps must start with an ISO-8601 calendar date. Anything else is
+     * rejected rather than interpreted.
+     *
+     * PHP's parser is far more accommodating than is safe here. "01/07/2026" is
+     * read in US order, so a European export silently lands in January.
+     * "yesterday" and "now" parse relative to the moment the request runs, which
+     * makes the payroll depend on when it was asked for. Both would produce a
+     * confident wrong number; a rejected record produces a visible exclusion.
+     */
+    private const string ISO_DATE = '/^\d{4}-\d{2}-\d{2}([T ]|$)/';
+
+    /**
      * Parses a timestamp and normalises it to UTC, so that an offset written in
      * the source cannot move a record across a period boundary later on.
      *
@@ -207,8 +219,16 @@ final readonly class RecordReader
             return null;
         }
 
+        if (1 !== preg_match(self::ISO_DATE, $raw)) {
+            throw new MalformedRecordException(sprintf('field "%s" must be an ISO-8601 date, got "%s"', $canonical, $raw));
+        }
+
         try {
-            $parsed = new DateTimeImmutable($raw);
+            // The UTC argument matters for a timestamp written without an
+            // offset: without it PHP anchors the string in the server's own
+            // timezone, and the same file would then produce different payrolls
+            // on different machines.
+            $parsed = new DateTimeImmutable($raw, new DateTimeZone('UTC'));
         } catch (Exception $e) {
             throw new MalformedRecordException(sprintf('field "%s" is not a valid timestamp: "%s"', $canonical, $raw), previous: $e);
         }

@@ -27,9 +27,4 @@ final readonly class CommitDecision
     {
         return new self(null, $developer, $day);
     }
-
-    public function isCounted(): bool
-    {
-        return null === $this->reason;
-    }
 }

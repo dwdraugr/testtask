@@ -40,9 +40,4 @@ final readonly class TaskDecision
     {
         return new self(null, $developer, $estimate->points, $estimate->imputed, $warning);
     }
-
-    public function isPaid(): bool
-    {
-        return null === $this->reason;
-    }
 }

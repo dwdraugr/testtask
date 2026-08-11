@@ -11,6 +11,8 @@ use App\Dto\Totals;
 use App\Model\Dataset;
 use App\Model\Developer;
 
+use const ARRAY_FILTER_USE_KEY;
+
 use function sprintf;
 
 /**
@@ -30,7 +32,18 @@ final readonly class PayrollCalculator
     public function calculate(Dataset $dataset, Period $period): PayrollResult
     {
         $directory = new DeveloperDirectory($dataset->developers);
-        $estimates = new EstimateResolver($dataset->tasks);
+        $duplicates = TaskFilter::findDuplicates($dataset->tasks, $period);
+
+        // The median population excludes the repeats. Rule 4 says "all estimated
+        // tasks", and a record this calculation has already ruled is not a task
+        // is not one of them — letting three copies of one estimate vote drags
+        // the median towards whatever happened to be duplicated.
+        $estimates = new EstimateResolver(array_values(array_filter(
+            $dataset->tasks,
+            static fn (int $index): bool => !isset($duplicates[$index]),
+            ARRAY_FILTER_USE_KEY,
+        )));
+
         $log = new ExclusionLog();
 
         foreach ($dataset->malformed as $record) {
@@ -39,7 +52,7 @@ final readonly class PayrollCalculator
 
         $tally = new PayrollTally();
 
-        $this->applyTasks($dataset, $period, $directory, $estimates, $log, $tally);
+        $this->applyTasks($dataset, $period, $directory, $estimates, $duplicates, $log, $tally);
         $this->applyCommits($dataset, $period, $directory, $log, $tally);
 
         $rows = $this->rows($directory->all(), $tally);
@@ -52,18 +65,22 @@ final readonly class PayrollCalculator
         );
     }
 
+    /**
+     * @param array<int, true> $duplicates
+     */
     private function applyTasks(
         Dataset $dataset,
         Period $period,
         DeveloperDirectory $directory,
         EstimateResolver $estimates,
+        array $duplicates,
         ExclusionLog $log,
         PayrollTally $tally,
     ): void {
-        $filter = new TaskFilter($period, $directory, $estimates);
+        $filter = new TaskFilter($period, $directory, $estimates, $duplicates);
 
-        foreach ($dataset->tasks as $task) {
-            $decision = $filter->decide($task);
+        foreach ($dataset->tasks as $index => $task) {
+            $decision = $filter->decide($task, $index);
 
             if (null !== $decision->reason) {
                 $log->excludeTask($task, $decision->reason, $decision->points);

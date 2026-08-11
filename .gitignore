@@ -1,5 +1,7 @@
 # PHP
 /backend/vendor/
+# Symfony regenerates this IDE helper on every cache warmup.
+/backend/config/reference.php
 /backend/var/
 /backend/.env.local
 /backend/.env.*.local

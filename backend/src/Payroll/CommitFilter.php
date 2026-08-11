@@ -48,11 +48,15 @@ final class CommitFilter
 
     public function decide(Commit $commit): CommitDecision
     {
-        if (isset($this->seenShas[$commit->sha])) {
+        // Git hashes are hex; an export that upper-cases them is still the same
+        // commit, and counting it twice inflates somebody's activity.
+        $sha = mb_strtolower(trim($commit->sha));
+
+        if (isset($this->seenShas[$sha])) {
             return CommitDecision::excluded(CommitExclusionReason::DuplicateSha);
         }
 
-        $this->seenShas[$commit->sha] = true;
+        $this->seenShas[$sha] = true;
 
         if (1 === preg_match(self::MERGE_SUBJECT, $commit->message)) {
             return CommitDecision::excluded(CommitExclusionReason::MergeCommit);

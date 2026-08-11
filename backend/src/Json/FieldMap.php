@@ -68,14 +68,6 @@ final readonly class FieldMap
     }
 
     /**
-     * @return list<string>
-     */
-    public function canonicalNames(): array
-    {
-        return array_keys($this->aliases);
-    }
-
-    /**
      * The names accepted for one field. Reported when that field is nowhere to
      * be found, so the answer to "what should it have been called?" sits next to
      * the question instead of the reader guessing.

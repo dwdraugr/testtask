@@ -4,10 +4,6 @@ declare(strict_types=1);
 
 namespace App\Fixtures;
 
-use InvalidArgumentException;
-
-use function sprintf;
-
 /**
  * The six people in the generated dataset.
  *
@@ -64,16 +60,5 @@ final class Roster
     public static function activeLogins(): array
     {
         return ['ipetrov', 'msokolova', 'pkovalev', 'emerzhanova', 'abbot'];
-    }
-
-    public static function loginFor(string $name): string
-    {
-        foreach (self::all() as $developer) {
-            if ($developer['name'] === $name) {
-                return $developer['login'];
-            }
-        }
-
-        throw new InvalidArgumentException(sprintf('No roster entry for "%s".', $name));
     }
 }

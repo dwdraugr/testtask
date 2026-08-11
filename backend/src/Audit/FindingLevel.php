@@ -18,13 +18,4 @@ enum FindingLevel: string
      * first, so the audit command exits non-zero on this.
      */
     case Error = 'error';
-
-    public function label(): string
-    {
-        return match ($this) {
-            self::Info => 'INFO',
-            self::Warning => 'WARNING',
-            self::Error => 'ERROR',
-        };
-    }
 }

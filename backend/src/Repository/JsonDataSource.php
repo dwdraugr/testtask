@@ -17,6 +17,7 @@ use App\Model\Developer;
 use App\Model\MalformedRecord;
 use App\Model\RecordSource;
 use App\Model\Task;
+use App\Payroll\DeveloperDirectory;
 
 use function sprintf;
 
@@ -72,17 +73,24 @@ final readonly class JsonDataSource
     {
         $map = FieldMap::forDevelopers();
         $developers = [];
+        $seenNames = [];
+        $seenLogins = [];
 
         foreach ($this->decoder->decodeRecords($this->path('devs.json')) as $index => $record) {
             $reader = new RecordReader($record, $map, $observations);
             $reader->scanUnrecognisedFields();
 
             try {
-                $developers[] = new Developer(
+                $developer = new Developer(
                     $reader->requiredString('name'),
                     $reader->requiredString('login'),
                     $reader->requiredFloat('fixed'),
                 );
+
+                $this->rejectRepeat($seenNames, DeveloperDirectory::normaliseName($developer->name), 'name', $developer->name, $index);
+                $this->rejectRepeat($seenLogins, DeveloperDirectory::normaliseLogin($developer->login), 'login', $developer->login, $index);
+
+                $developers[] = $developer;
             } catch (MalformedRecordException $e) {
                 // Deliberately fatal. A dropped task costs one payment and
                 // leaves a visible exclusion; a dropped developer costs a whole
@@ -161,6 +169,29 @@ final readonly class JsonDataSource
         }
 
         return $commits;
+    }
+
+    /**
+     * A roster that names the same person twice cannot be reconciled, and the
+     * failure is silent and expensive: the calculation is keyed by login, so two
+     * rows for one person emit two identical lines and pay the salary twice.
+     *
+     * There is no safe guess here — merging assumes they are one person, keeping
+     * both assumes they are two — so this refuses rather than choosing. Same
+     * reasoning as a developer record that will not parse: a payroll missing or
+     * doubling a person must not be produced quietly.
+     *
+     * @param array<string, int> $seen normalised value => the index that claimed it
+     *
+     * @throws SourceFileException
+     */
+    private function rejectRepeat(array &$seen, string $normalised, string $field, string $written, int $index): void
+    {
+        if (isset($seen[$normalised])) {
+            throw new SourceFileException(sprintf('devs.json records %d and %d share the %s "%s". Two rows for one person would pay that salary twice; two people under one %s cannot be told apart. Resolve it in the file.', $seen[$normalised], $index, $field, $written, $field));
+        }
+
+        $seen[$normalised] = $index;
     }
 
     private function path(string $file): string

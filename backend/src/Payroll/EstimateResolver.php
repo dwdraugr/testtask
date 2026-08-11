@@ -35,7 +35,7 @@ final readonly class EstimateResolver
 
         foreach ($allTasks as $task) {
             if ($task->hasUsableEstimate() && null !== $task->estimate) {
-                $byType[$task->type][] = $task->estimate;
+                $byType[self::normaliseType($task->type)][] = $task->estimate;
             }
         }
 
@@ -58,22 +58,19 @@ final readonly class EstimateResolver
             return new ResolvedEstimate($task->estimate, false);
         }
 
-        $median = $this->medians[$task->type] ?? null;
+        $median = $this->medians[self::normaliseType($task->type)] ?? null;
 
         return null === $median ? null : new ResolvedEstimate($median, true);
     }
 
-    public function medianFor(string $type): ?float
-    {
-        return $this->medians[$type] ?? null;
-    }
-
     /**
-     * @return array<string, float>
+     * "Bug" and "bug" are one type. Left unnormalised they split the population
+     * in two, which shifts one median and can leave the other with nothing to
+     * impute from at all — the same folding already applied to statuses.
      */
-    public function medians(): array
+    private static function normaliseType(string $type): string
     {
-        return $this->medians;
+        return mb_strtolower(trim($type));
     }
 
     /**

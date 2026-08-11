@@ -105,7 +105,11 @@ final readonly class DatasetBuilder
      */
     private function usableEstimate(PlantedTask $task): ?float
     {
-        if (Outcome::Malformed === $task->outcome) {
+        // A malformed record never becomes a task, and a repeated key is not a
+        // second task — neither can contribute to a median. Stated here
+        // separately from the calculator on purpose: the two agreeing is the
+        // evidence, so they must not share the code that produces it.
+        if (Outcome::Malformed === $task->outcome || 'duplicate_key' === $task->reason) {
             return null;
         }
 
