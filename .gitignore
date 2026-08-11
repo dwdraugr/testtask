@@ -1,0 +1,27 @@
+# PHP
+/backend/vendor/
+/backend/var/
+/backend/.env.local
+/backend/.env.*.local
+/backend/.php-cs-fixer.cache
+/backend/.phpunit.result.cache
+/backend/phpstan.tmp
+
+# Node
+node_modules/
+/frontend/.next/
+/frontend/out/
+/frontend/.env.local
+/frontend/.env.*.local
+/frontend/tsconfig.tsbuildinfo
+.eslintcache
+
+# Tooling
+.knip-cache/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/

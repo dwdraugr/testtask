@@ -1,0 +1,46 @@
+schema: spec-driven
+
+context: |
+  Payroll calculator for a test assignment.
+
+  Domain: developers are paid a monthly fixed salary (from devs.json) plus a piece
+  rate of $25 per story point of tasks closed within the reporting month. Source
+  data are three JSON files read from disk — devs.json, tasks.json, commits.json.
+  There is no database and none is wanted.
+
+  The hard part is not arithmetic, it is filtering. The datasets deliberately
+  contain tasks and commits that must NOT be counted, and the assignment does not
+  say which. Every record kept out of the calculation must be reported in the API
+  response under `excluded`, grouped by machine-readable reason code, with the
+  monetary impact. The reviewer reads `excluded` first — treat it as the primary
+  deliverable, never as a side-effect counter.
+
+  Tech stack:
+  - Backend: PHP 8.5 / Symfony 8.1. Calculation lives in framework-free classes
+    under src/Payroll so it is unit-testable without the kernel.
+  - Frontend: TypeScript 6.0.3 / Next.js 16 App Router. One screen: a sortable
+    table of developers plus a panel showing what was excluded.
+  - Quality gates: phpstan level 10 with type-coverage, php-cs-fixer, phpmd;
+    eslint strictTypeChecked, tsc --noEmit, prettier, knip. All are enforced on
+    git pre-commit and must stay green.
+
+  Conventions:
+  - Conventional commits, short subjects, one commit per completed stage.
+  - Money is rounded to cents once, at the very end. Points stay fractional.
+  - All timestamps are normalised to UTC; the period is a half-open interval.
+  - No `mixed` crosses a boundary: JSON is hydrated into typed DTOs with explicit
+    shape validation, and a malformed record becomes an exclusion, not a crash.
+
+  Out of scope by explicit instruction: authentication, deployment, database,
+  design system, charts, CI.
+
+rules:
+  proposal:
+    - State what changes for the payroll result, not how the code is arranged
+    - Call out every ambiguity in the source assignment that the change resolves
+  spec:
+    - Write requirements about observable API and UI behaviour
+    - Cover the dirty-data cases explicitly; each exclusion reason needs a scenario
+  tasks:
+    - Order tasks so the code is testable at each step
+    - Keep each task to a single commit's worth of work
