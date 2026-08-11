@@ -236,20 +236,31 @@ make lint    # phpstan level 10, php-cs-fixer; tsc, eslint strictTypeChecked, pr
 
 ## Layout
 
+The backend directories are named after the stages, in the order a reader meets
+them:
+
 ```
-backend/
-  src/Payroll/      the rules — no framework dependency, testable without a kernel
-  src/Audit/        does this file mean what we think it means?
-  src/Json/         the only boundary against unchecked input
-  src/Fixtures/     the defect catalogue and the generator
-  data/             devs.json, tasks.json, commits.json + GROUND_TRUTH.md
+backend/src/
+  Reader/       files → records; the only boundary against unchecked input
+  Record/       what a task, a commit and a developer are
+  Payroll/      the rules — no framework dependency, testable without a kernel
+    Exclusion/    the vocabulary of "did not count", and the log that fills it
+  Response/     the shape of the answer
+  Audit/        a different question: do these files mean what we think?
+  Fixtures/     the defect catalogue and the generator behind data/
+backend/data/   devs.json, tasks.json, commits.json + GROUND_TRUTH.md
+
 frontend/
   lib/payroll.ts    response types and the validation that earns them
   lib/sort.ts       sorting as a pure function, tested without a DOM
   lib/format.ts     money always to the cent, points only when they have one
   components/       the table and the exclusion panel
+
 openspec/changes/   what was proposed, and why, before it was built
 ```
+
+Start at `Payroll/PayrollCalculator.php` — its `calculate()` is thirty-odd lines
+that name every rule the calculation applies, in order.
 
 Two things the code does deliberately, that are easy to mistake for oversights:
 
