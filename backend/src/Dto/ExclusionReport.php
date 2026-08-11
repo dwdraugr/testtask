@@ -41,11 +41,20 @@ final readonly class ExclusionReport
 
     public static function of(ExclusionLog $log, float $ratePerPoint): self
     {
+        $imputed = $log->imputations();
+        $warnings = $log->warnings();
+
+        // Canonical order throughout. The report is meant to be checked, and a
+        // reader comparing two runs should see only the differences that matter
+        // — not a reshuffle caused by records arriving in another order.
+        usort($imputed, static fn (array $a, array $b): int => [$a['id'], $a['type']] <=> [$b['id'], $b['type']]);
+        usort($warnings, static fn (array $a, array $b): int => [$a['id'], $a['code']] <=> [$b['id'], $b['code']]);
+
         return new self(
             self::groupTasks($log->excludedTasks(), $ratePerPoint),
             self::groupCommits($log->excludedCommits()),
-            $log->imputations(),
-            $log->warnings(),
+            $imputed,
+            $warnings,
         );
     }
 
@@ -133,10 +142,19 @@ final readonly class ExclusionReport
      */
     private static function itemsFor(array $records, string $code): array
     {
-        return array_values(array_filter(
+        $items = array_values(array_filter(
             $records,
             static fn (ExcludedRecord $record): bool => $code === $record->reason,
         ));
+
+        // Sorted on the detail as well as the id, because a repeated key is the
+        // one case where the id alone does not identify the record.
+        usort(
+            $items,
+            static fn (ExcludedRecord $a, ExcludedRecord $b): int => [$a->id, $a->detail] <=> [$b->id, $b->detail],
+        );
+
+        return $items;
     }
 
     /**
