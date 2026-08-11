@@ -26,13 +26,101 @@ final readonly class ShapeCheck implements DatasetCheck
     /** Past this share of unreadable records, the format itself is suspect. */
     private const float MALFORMED_SHARE_LIMIT = 0.25;
 
+    /** An estimate this many times its type's median is worth a second look. */
+    private const float OUTLIER_MULTIPLE = 10.0;
+
+    /** ...but only once it is large enough for the multiple to mean anything. */
+    private const float OUTLIER_FLOOR = 40.0;
+
+    private const float RATE_PER_POINT = 25.0;
+
     public function run(Dataset $dataset, DeveloperDirectory $directory, ?string $month): array
     {
         return [
             ...$this->malformed($dataset),
             ...$this->coverage($dataset, $directory),
+            ...$this->implausibleEstimates($dataset),
             ...$this->dateRange($dataset, $month),
         ];
+    }
+
+    /**
+     * The rules put no ceiling on an estimate, so a fat-fingered 999 is paid in
+     * full and quietly becomes the largest line on the payroll.
+     *
+     * Capping it here would be inventing a rule nobody agreed to. Saying what it
+     * costs is the honest middle: the figure stays as the rules require, and
+     * whoever signs the payment gets to decide whether it is real.
+     *
+     * @return list<Finding>
+     */
+    private function implausibleEstimates(Dataset $dataset): array
+    {
+        $medians = $this->mediansByType($dataset);
+        $outliers = [];
+
+        foreach ($dataset->tasks as $task) {
+            $estimate = $task->estimate;
+            $median = $medians[$task->type] ?? null;
+
+            if (!$task->hasUsableEstimate() || null === $estimate || null === $median) {
+                continue;
+            }
+
+            if ($estimate >= self::OUTLIER_FLOOR && $estimate > $median * self::OUTLIER_MULTIPLE) {
+                $outliers[] = sprintf(
+                    '%s — %s points against a %s median for "%s", worth $%s',
+                    $task->key,
+                    rtrim(rtrim(number_format($estimate, 2, '.', ''), '0'), '.'),
+                    rtrim(rtrim(number_format($median, 2, '.', ''), '0'), '.'),
+                    $task->type,
+                    number_format($estimate * self::RATE_PER_POINT, 2, '.', ','),
+                );
+            }
+        }
+
+        if ([] === $outliers) {
+            return [];
+        }
+
+        return [Finding::warning(
+            'implausible_estimate',
+            sprintf('%d task(s) carry an estimate far above the median for their type. They are paid in full, because no rule caps an estimate.', count($outliers)),
+            ...$outliers,
+        )];
+    }
+
+    /**
+     * A second, local median — deliberately not EstimateResolver's.
+     *
+     * The audit's job is to disagree with the calculation when something is off,
+     * which it cannot do while sharing the calculation's code.
+     *
+     * @return array<string, float>
+     */
+    private function mediansByType(Dataset $dataset): array
+    {
+        $byType = [];
+
+        foreach ($dataset->tasks as $task) {
+            if ($task->hasUsableEstimate() && null !== $task->estimate) {
+                $byType[$task->type][] = $task->estimate;
+            }
+        }
+
+        $medians = [];
+
+        foreach ($byType as $type => $estimates) {
+            sort($estimates);
+            $count = count($estimates);
+            $middle = intdiv($count, 2);
+
+            $medians[$type] = 0 === $count % 2
+                ? ($estimates[$middle - 1] + $estimates[$middle]) / 2
+                : $estimates[$middle];
+        }
+
+        return $medians;
     }
 
     /**

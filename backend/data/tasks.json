@@ -1,0 +1,1138 @@
+[
+    {
+        "key": "PAY-1000",
+        "project": "CORE",
+        "type": "Spike",
+        "status": "Closed",
+        "estimate": 9,
+        "assignee": "Алексей Абботов",
+        "inProgressAt": "2026-07-06T11:22:00Z",
+        "resolvedAt": "2026-07-31T19:42:00Z"
+    },
+    {
+        "key": "PAY-STATUS-DONE",
+        "project": "PAY",
+        "type": "Task",
+        "status": "Done",
+        "estimate": 5,
+        "assignee": "Иван Петров",
+        "inProgressAt": "2026-07-10T09:00:00Z",
+        "resolvedAt": "2026-07-14T11:20:00Z"
+    },
+    {
+        "key": "PAY-1001",
+        "project": "WEB",
+        "type": "Task",
+        "status": "Done",
+        "estimate": 11,
+        "assignee": "Алексей Абботов",
+        "inProgressAt": "2026-07-28T06:09:00Z",
+        "resolvedAt": "2026-07-23T14:29:00Z"
+    },
+    {
+        "key": "PAY-STATUS-CLOSED",
+        "project": "PAY",
+        "type": "Task",
+        "status": "Closed",
+        "estimate": 5,
+        "assignee": "Иван Петров",
+        "inProgressAt": "2026-07-10T09:00:00Z",
+        "resolvedAt": "2026-07-14T11:20:00Z"
+    },
+    {
+        "key": "PAY-1002",
+        "project": "WEB",
+        "type": "Spike",
+        "status": "Closed",
+        "estimate": 12,
+        "assignee": "Пётр Ковалёв",
+        "inProgressAt": "2026-07-17T13:08:00Z",
+        "resolvedAt": "2026-07-12T21:40:00Z"
+    },
+    {
+        "key": "PAY-STATUS-LOWER",
+        "project": "PAY",
+        "type": "Task",
+        "status": "done",
+        "estimate": 5,
+        "assignee": "Иван Петров",
+        "inProgressAt": "2026-07-10T09:00:00Z",
+        "resolvedAt": "2026-07-14T11:20:00Z"
+    },
+    {
+        "key": "PAY-1003",
+        "project": "WEB",
+        "type": "Task",
+        "status": "Done",
+        "estimate": 3,
+        "assignee": "Пётр Ковалёв",
+        "inProgressAt": "2026-07-19T16:39:00Z",
+        "resolvedAt": "2026-07-18T08:39:00Z"
+    },
+    {
+        "key": "PAY-STATUS-TRAILING-SPACE",
+        "project": "PAY",
+        "type": "Task",
+        "status": "Done ",
+        "estimate": 5,
+        "assignee": "Иван Петров",
+        "inProgressAt": "2026-07-10T09:00:00Z",
+        "resolvedAt": "2026-07-14T11:20:00Z"
+    },
+    {
+        "key": "PAY-1004",
+        "project": "WEB",
+        "type": "Spike",
+        "status": "Closed",
+        "estimate": 4,
+        "assignee": "Ева Мержанова",
+        "inProgressAt": "2026-07-28T15:18:00Z",
+        "resolvedAt": "2026-07-17T07:02:00Z"
+    },
+    {
+        "key": "PAY-STATUS-MIXED-CASE",
+        "project": "PAY",
+        "type": "Task",
+        "status": "DoNe",
+        "estimate": 5,
+        "assignee": "Иван Петров",
+        "inProgressAt": "2026-07-10T09:00:00Z",
+        "resolvedAt": "2026-07-14T11:20:00Z"
+    },
+    {
+        "key": "PAY-1005",
+        "project": "WEB",
+        "type": "Task",
+        "status": "Done",
+        "estimate": 1,
+        "assignee": "Алексей Абботов",
+        "inProgressAt": "2026-07-25T10:21:00Z",
+        "resolvedAt": "2026-07-30T18:13:00Z"
+    },
+    {
+        "key": "PAY-STATUS-REJECTED",
+        "project": "PAY",
+        "type": "Task",
+        "status": "Rejected",
+        "estimate": 5,
+        "assignee": "Иван Петров",
+        "inProgressAt": "2026-07-10T09:00:00Z",
+        "resolvedAt": "2026-07-14T11:20:00Z"
+    },
+    {
+        "key": "PAY-1006",
+        "project": "CORE",
+        "type": "Spike",
+        "status": "Closed",
+        "estimate": 1,
+        "assignee": "Мария Соколова",
+        "inProgressAt": "2026-07-01T17:40:00Z",
+        "resolvedAt": "2026-07-11T09:16:00Z"
+    },
+    {
+        "key": "PAY-STATUS-DUPLICATE",
+        "project": "PAY",
+        "type": "Task",
+        "status": "Duplicate",
+        "estimate": 5,
+        "assignee": "Иван Петров",
+        "inProgressAt": "2026-07-10T09:00:00Z",
+        "resolvedAt": "2026-07-14T11:20:00Z"
+    },
+    {
+        "key": "PAY-1007",
+        "project": "CORE",
+        "type": "Task",
+        "status": "Done",
+        "estimate": 5,
+        "assignee": "Иван Петров",
+        "inProgressAt": "2026-07-31T20:19:00Z",
+        "resolvedAt": "2026-07-21T12:35:00Z"
+    },
+    {
+        "key": "PAY-STATUS-IN-PROGRESS",
+        "project": "PAY",
+        "type": "Task",
+        "status": "In Progress",
+        "estimate": 5,
+        "assignee": "Иван Петров",
+        "inProgressAt": "2026-07-10T09:00:00Z",
+        "resolvedAt": null
+    },
+    {
+        "key": "PAY-1008",
+        "project": "WEB",
+        "type": "Spike",
+        "status": "Closed",
+        "estimate": 8,
+        "assignee": "Ева Мержанова",
+        "inProgressAt": "2026-07-21T19:30:00Z",
+        "resolvedAt": "2026-07-20T11:42:00Z"
+    },
+    {
+        "key": "PAY-STATUS-OPEN",
+        "project": "PAY",
+        "type": "Task",
+        "status": "Open",
+        "estimate": 5,
+        "assignee": "Иван Петров",
+        "inProgressAt": "2026-07-10T09:00:00Z",
+        "resolvedAt": null
+    },
+    {
+        "key": "PAY-1009",
+        "project": "WEB",
+        "type": "Task",
+        "status": "Done",
+        "estimate": 1,
+        "assignee": "Иван Петров",
+        "inProgressAt": "2026-07-29T14:09:00Z",
+        "resolvedAt": "2026-07-25T06:25:00Z"
+    },
+    {
+        "key": "PAY-STATUS-UNKNOWN",
+        "project": "PAY",
+        "type": "Task",
+        "status": "Won't Fix",
+        "estimate": 5,
+        "assignee": "Иван Петров",
+        "inProgressAt": "2026-07-10T09:00:00Z",
+        "resolvedAt": "2026-07-14T11:20:00Z"
+    },
+    {
+        "key": "PAY-1010",
+        "project": "PAY",
+        "type": "Spike",
+        "status": "Closed",
+        "estimate": 8,
+        "assignee": "Мария Соколова",
+        "inProgressAt": "2026-07-27T21:36:00Z",
+        "resolvedAt": "2026-07-20T13:04:00Z"
+    },
+    {
+        "key": "PAY-PERIOD-FIRST-INSTANT",
+        "project": "PAY",
+        "type": "Task",
+        "status": "Done",
+        "estimate": 5,
+        "assignee": "Иван Петров",
+        "inProgressAt": "2026-07-10T09:00:00Z",
+        "resolvedAt": "2026-07-01T00:00:00Z"
+    },
+    {
+        "key": "PAY-1011",
+        "project": "PAY",
+        "type": "Task",
+        "status": "Done",
+        "estimate": 11,
+        "assignee": "Пётр Ковалёв",
+        "inProgressAt": "2026-07-12T08:07:00Z",
+        "resolvedAt": "2026-07-07T16:51:00Z"
+    },
+    {
+        "key": "PAY-PERIOD-LAST-SECOND",
+        "project": "PAY",
+        "type": "Task",
+        "status": "Done",
+        "estimate": 5,
+        "assignee": "Иван Петров",
+        "inProgressAt": "2026-07-10T09:00:00Z",
+        "resolvedAt": "2026-07-31T23:59:59Z"
+    },
+    {
+        "key": "PAY-1012",
+        "project": "PAY",
+        "type": "Spike",
+        "status": "Closed",
+        "estimate": 13,
+        "assignee": "Иван Петров",
+        "inProgressAt": "2026-07-09T07:18:00Z",
+        "resolvedAt": "2026-07-06T15:06:00Z"
+    },
+    {
+        "key": "PAY-PERIOD-OFFSET-PULLS-IN",
+        "project": "PAY",
+        "type": "Task",
+        "status": "Done",
+        "estimate": 5,
+        "assignee": "Иван Петров",
+        "inProgressAt": "2026-07-10T09:00:00Z",
+        "resolvedAt": "2026-08-01T01:30:00+03:00"
+    },
+    {
+        "key": "PAY-1013",
+        "project": "PAY",
+        "type": "Task",
+        "status": "Done",
+        "estimate": 10,
+        "assignee": "Иван Петров",
+        "inProgressAt": "2026-07-22T18:57:00Z",
+        "resolvedAt": "2026-07-22T10:53:00Z"
+    },
+    {
+        "key": "PAY-PERIOD-NEXT-INSTANT",
+        "project": "PAY",
+        "type": "Task",
+        "status": "Done",
+        "estimate": 5,
+        "assignee": "Иван Петров",
+        "inProgressAt": "2026-07-10T09:00:00Z",
+        "resolvedAt": "2026-08-01T00:00:00Z"
+    },
+    {
+        "key": "PAY-1014",
+        "project": "PAY",
+        "type": "Spike",
+        "status": "Closed",
+        "estimate": 4,
+        "assignee": "Алексей Абботов",
+        "inProgressAt": "2026-07-04T09:56:00Z",
+        "resolvedAt": "2026-07-04T17:40:00Z"
+    },
+    {
+        "key": "PAY-PERIOD-SECOND-BEFORE",
+        "project": "PAY",
+        "type": "Task",
+        "status": "Done",
+        "estimate": 5,
+        "assignee": "Иван Петров",
+        "inProgressAt": "2026-07-10T09:00:00Z",
+        "resolvedAt": "2026-06-30T23:59:59Z"
+    },
+    {
+        "key": "PAY-1015",
+        "project": "WEB",
+        "type": "Task",
+        "status": "Done",
+        "estimate": 10,
+        "assignee": "Иван Петров",
+        "inProgressAt": "2026-07-09T12:51:00Z",
+        "resolvedAt": "2026-07-04T20:07:00Z"
+    },
+    {
+        "key": "PAY-PERIOD-PREVIOUS-MONTH",
+        "project": "PAY",
+        "type": "Task",
+        "status": "Done",
+        "estimate": 5,
+        "assignee": "Иван Петров",
+        "inProgressAt": "2026-07-10T09:00:00Z",
+        "resolvedAt": "2026-06-15T10:00:00Z"
+    },
+    {
+        "key": "PAY-1016",
+        "project": "WEB",
+        "type": "Spike",
+        "status": "Closed",
+        "estimate": 6,
+        "assignee": "Иван Петров",
+        "inProgressAt": "2026-07-24T11:46:00Z",
+        "resolvedAt": "2026-07-29T19:10:00Z"
+    },
+    {
+        "key": "PAY-PERIOD-NEXT-MONTH",
+        "project": "PAY",
+        "type": "Task",
+        "status": "Done",
+        "estimate": 5,
+        "assignee": "Иван Петров",
+        "inProgressAt": "2026-07-10T09:00:00Z",
+        "resolvedAt": "2026-08-14T10:00:00Z"
+    },
+    {
+        "key": "PAY-1017",
+        "project": "PAY",
+        "type": "Task",
+        "status": "Done",
+        "estimate": 11,
+        "assignee": "Алексей Абботов",
+        "inProgressAt": "2026-07-29T06:33:00Z",
+        "resolvedAt": "2026-07-21T14:29:00Z"
+    },
+    {
+        "key": "PAY-PERIOD-OFFSET-PUSHES-OUT",
+        "project": "PAY",
+        "type": "Task",
+        "status": "Done",
+        "estimate": 5,
+        "assignee": "Иван Петров",
+        "inProgressAt": "2026-07-10T09:00:00Z",
+        "resolvedAt": "2026-07-31T21:00:00-05:00"
+    },
+    {
+        "key": "PAY-1018",
+        "project": "PAY",
+        "type": "Spike",
+        "status": "Closed",
+        "estimate": 5,
+        "assignee": "Пётр Ковалёв",
+        "inProgressAt": "2026-07-21T13:56:00Z",
+        "resolvedAt": "2026-07-23T21:32:00Z"
+    },
+    {
+        "key": "PAY-PERIOD-RESOLVED-NULL",
+        "project": "PAY",
+        "type": "Task",
+        "status": "Done",
+        "estimate": 5,
+        "assignee": "Иван Петров",
+        "inProgressAt": "2026-07-10T09:00:00Z",
+        "resolvedAt": null
+    },
+    {
+        "key": "PAY-1019",
+        "project": "WEB",
+        "type": "Task",
+        "status": "Done",
+        "estimate": 8,
+        "assignee": "Иван Петров",
+        "inProgressAt": "2026-07-18T16:43:00Z",
+        "resolvedAt": "2026-07-01T08:43:00Z"
+    },
+    {
+        "key": "PAY-ASSIGNEE-LOWERCASE",
+        "project": "PAY",
+        "type": "Task",
+        "status": "Done",
+        "estimate": 5,
+        "assignee": "иван петров",
+        "inProgressAt": "2026-07-10T09:00:00Z",
+        "resolvedAt": "2026-07-14T11:20:00Z"
+    },
+    {
+        "key": "PAY-1020",
+        "project": "WEB",
+        "type": "Spike",
+        "status": "Closed",
+        "estimate": 12,
+        "assignee": "Пётр Ковалёв",
+        "inProgressAt": "2026-07-11T15:46:00Z",
+        "resolvedAt": "2026-07-25T07:10:00Z"
+    },
+    {
+        "key": "PAY-ASSIGNEE-DOUBLE-SPACE",
+        "project": "PAY",
+        "type": "Task",
+        "status": "Done",
+        "estimate": 5,
+        "assignee": "Иван  Петров",
+        "inProgressAt": "2026-07-10T09:00:00Z",
+        "resolvedAt": "2026-07-14T11:20:00Z"
+    },
+    {
+        "key": "PAY-1021",
+        "project": "PAY",
+        "type": "Task",
+        "status": "Done",
+        "estimate": 5,
+        "assignee": "Ева Мержанова",
+        "inProgressAt": "2026-07-01T10:25:00Z",
+        "resolvedAt": "2026-07-10T18:41:00Z"
+    },
+    {
+        "key": "PAY-ASSIGNEE-PADDED",
+        "project": "PAY",
+        "type": "Task",
+        "status": "Done",
+        "estimate": 5,
+        "assignee": "  Мария Соколова  ",
+        "inProgressAt": "2026-07-10T09:00:00Z",
+        "resolvedAt": "2026-07-14T11:20:00Z"
+    },
+    {
+        "key": "PAY-1022",
+        "project": "CORE",
+        "type": "Spike",
+        "status": "Closed",
+        "estimate": 12,
+        "assignee": "Иван Петров",
+        "inProgressAt": "2026-07-12T17:20:00Z",
+        "resolvedAt": "2026-07-18T09:36:00Z"
+    },
+    {
+        "key": "PAY-ASSIGNEE-YO-FOLDED",
+        "project": "PAY",
+        "type": "Task",
+        "status": "Done",
+        "estimate": 5,
+        "assignee": "Пётр Ковалев",
+        "inProgressAt": "2026-07-10T09:00:00Z",
+        "resolvedAt": "2026-07-14T11:20:00Z"
+    },
+    {
+        "key": "PAY-1023",
+        "project": "WEB",
+        "type": "Task",
+        "status": "Done",
+        "estimate": 13,
+        "assignee": "Мария Соколова",
+        "inProgressAt": "2026-07-19T20:31:00Z",
+        "resolvedAt": "2026-07-19T12:19:00Z"
+    },
+    {
+        "key": "PAY-ASSIGNEE-NBSP",
+        "project": "PAY",
+        "type": "Task",
+        "status": "Done",
+        "estimate": 5,
+        "assignee": "Мария Соколова",
+        "inProgressAt": "2026-07-10T09:00:00Z",
+        "resolvedAt": "2026-07-14T11:20:00Z"
+    },
+    {
+        "key": "PAY-1024",
+        "project": "PAY",
+        "type": "Spike",
+        "status": "Closed",
+        "estimate": 9,
+        "assignee": "Ева Мержанова",
+        "inProgressAt": "2026-07-27T19:14:00Z",
+        "resolvedAt": "2026-07-13T11:02:00Z"
+    },
+    {
+        "key": "PAY-ASSIGNEE-UNKNOWN",
+        "project": "PAY",
+        "type": "Task",
+        "status": "Done",
+        "estimate": 5,
+        "assignee": "Сергей Незнамов",
+        "inProgressAt": "2026-07-10T09:00:00Z",
+        "resolvedAt": "2026-07-14T11:20:00Z"
+    },
+    {
+        "key": "PAY-1025",
+        "project": "PAY",
+        "type": "Task",
+        "status": "Done",
+        "estimate": 8,
+        "assignee": "Иван Петров",
+        "inProgressAt": "2026-07-31T14:49:00Z",
+        "resolvedAt": "2026-07-16T06:13:00Z"
+    },
+    {
+        "key": "PAY-ASSIGNEE-NULL",
+        "project": "PAY",
+        "type": "Task",
+        "status": "Done",
+        "estimate": 5,
+        "assignee": null,
+        "inProgressAt": "2026-07-10T09:00:00Z",
+        "resolvedAt": "2026-07-14T11:20:00Z"
+    },
+    {
+        "key": "PAY-1026",
+        "project": "PAY",
+        "type": "Spike",
+        "status": "Closed",
+        "estimate": 7,
+        "assignee": "Мария Соколова",
+        "inProgressAt": "2026-07-23T21:36:00Z",
+        "resolvedAt": "2026-07-01T13:24:00Z"
+    },
+    {
+        "key": "PAY-ASSIGNEE-EMPTY",
+        "project": "PAY",
+        "type": "Task",
+        "status": "Done",
+        "estimate": 5,
+        "assignee": "   ",
+        "inProgressAt": "2026-07-10T09:00:00Z",
+        "resolvedAt": "2026-07-14T11:20:00Z"
+    },
+    {
+        "key": "PAY-1027",
+        "project": "WEB",
+        "type": "Task",
+        "status": "Done",
+        "estimate": 1,
+        "assignee": "Ева Мержанова",
+        "inProgressAt": "2026-07-16T08:03:00Z",
+        "resolvedAt": "2026-07-10T16:39:00Z"
+    },
+    {
+        "key": "PAY-ESTIMATE-INTEGER",
+        "project": "PAY",
+        "type": "Task",
+        "status": "Done",
+        "estimate": 5,
+        "assignee": "Иван Петров",
+        "inProgressAt": "2026-07-10T09:00:00Z",
+        "resolvedAt": "2026-07-14T11:20:00Z"
+    },
+    {
+        "key": "PAY-1028",
+        "project": "WEB",
+        "type": "Spike",
+        "status": "Closed",
+        "estimate": 13,
+        "assignee": "Алексей Абботов",
+        "inProgressAt": "2026-07-24T07:22:00Z",
+        "resolvedAt": "2026-07-30T15:02:00Z"
+    },
+    {
+        "key": "PAY-ESTIMATE-FRACTIONAL",
+        "project": "PAY",
+        "type": "Task",
+        "status": "Done",
+        "estimate": 2.5,
+        "assignee": "Иван Петров",
+        "inProgressAt": "2026-07-10T09:00:00Z",
+        "resolvedAt": "2026-07-14T11:20:00Z"
+    },
+    {
+        "key": "PAY-1029",
+        "project": "WEB",
+        "type": "Task",
+        "status": "Done",
+        "estimate": 12,
+        "assignee": "Ева Мержанова",
+        "inProgressAt": "2026-07-19T18:53:00Z",
+        "resolvedAt": "2026-07-06T10:05:00Z"
+    },
+    {
+        "key": "PAY-ESTIMATE-NUMERIC-STRING",
+        "project": "PAY",
+        "type": "Task",
+        "status": "Done",
+        "estimate": "3",
+        "assignee": "Иван Петров",
+        "inProgressAt": "2026-07-10T09:00:00Z",
+        "resolvedAt": "2026-07-14T11:20:00Z"
+    },
+    {
+        "key": "PAY-1030",
+        "project": "PAY",
+        "type": "Spike",
+        "status": "Closed",
+        "estimate": 9,
+        "assignee": "Пётр Ковалёв",
+        "inProgressAt": "2026-07-17T09:08:00Z",
+        "resolvedAt": "2026-07-04T17:40:00Z"
+    },
+    {
+        "key": "PAY-ESTIMATE-LARGE",
+        "project": "PAY",
+        "type": "Task",
+        "status": "Done",
+        "estimate": 999,
+        "assignee": "Иван Петров",
+        "inProgressAt": "2026-07-10T09:00:00Z",
+        "resolvedAt": "2026-07-14T11:20:00Z"
+    },
+    {
+        "key": "PAY-1031",
+        "project": "PAY",
+        "type": "Task",
+        "status": "Done",
+        "estimate": 8,
+        "assignee": "Пётр Ковалёв",
+        "inProgressAt": "2026-07-26T12:59:00Z",
+        "resolvedAt": "2026-07-18T20:19:00Z"
+    },
+    {
+        "key": "PAY-ESTIMATE-NULL",
+        "project": "PAY",
+        "type": "Task",
+        "status": "Done",
+        "estimate": null,
+        "assignee": "Мария Соколова",
+        "inProgressAt": "2026-07-10T09:00:00Z",
+        "resolvedAt": "2026-07-14T11:20:00Z"
+    },
+    {
+        "key": "PAY-1032",
+        "project": "CORE",
+        "type": "Spike",
+        "status": "Closed",
+        "estimate": 9,
+        "assignee": "Ева Мержанова",
+        "inProgressAt": "2026-07-18T11:42:00Z",
+        "resolvedAt": "2026-07-30T19:06:00Z"
+    },
+    {
+        "key": "PAY-ESTIMATE-MISSING-KEY",
+        "project": "PAY",
+        "type": "Task",
+        "status": "Done",
+        "assignee": "Мария Соколова",
+        "inProgressAt": "2026-07-10T09:00:00Z",
+        "resolvedAt": "2026-07-14T11:20:00Z"
+    },
+    {
+        "key": "PAY-1033",
+        "project": "CORE",
+        "type": "Task",
+        "status": "Done",
+        "estimate": 2,
+        "assignee": "Алексей Абботов",
+        "inProgressAt": "2026-07-13T06:17:00Z",
+        "resolvedAt": "2026-07-07T14:13:00Z"
+    },
+    {
+        "key": "PAY-ESTIMATE-ZERO",
+        "project": "PAY",
+        "type": "Task",
+        "status": "Done",
+        "estimate": 0,
+        "assignee": "Мария Соколова",
+        "inProgressAt": "2026-07-10T09:00:00Z",
+        "resolvedAt": "2026-07-14T11:20:00Z"
+    },
+    {
+        "key": "PAY-1034",
+        "project": "PAY",
+        "type": "Spike",
+        "status": "Closed",
+        "estimate": 12,
+        "assignee": "Мария Соколова",
+        "inProgressAt": "2026-07-01T13:36:00Z",
+        "resolvedAt": "2026-07-02T21:32:00Z"
+    },
+    {
+        "key": "PAY-ESTIMATE-NEGATIVE",
+        "project": "PAY",
+        "type": "Task",
+        "status": "Done",
+        "estimate": -3,
+        "assignee": "Мария Соколова",
+        "inProgressAt": "2026-07-10T09:00:00Z",
+        "resolvedAt": "2026-07-14T11:20:00Z"
+    },
+    {
+        "key": "PAY-1035",
+        "project": "PAY",
+        "type": "Task",
+        "status": "Done",
+        "estimate": 4,
+        "assignee": "Иван Петров",
+        "inProgressAt": "2026-07-02T16:55:00Z",
+        "resolvedAt": "2026-07-05T08:23:00Z"
+    },
+    {
+        "key": "PAY-ESTIMATE-NOT-A-NUMBER",
+        "project": "PAY",
+        "type": "Task",
+        "status": "Done",
+        "estimate": "not a number",
+        "assignee": "Мария Соколова",
+        "inProgressAt": "2026-07-10T09:00:00Z",
+        "resolvedAt": "2026-07-14T11:20:00Z"
+    },
+    {
+        "key": "PAY-1036",
+        "project": "WEB",
+        "type": "Spike",
+        "status": "Closed",
+        "estimate": 3,
+        "assignee": "Ева Мержанова",
+        "inProgressAt": "2026-07-18T15:14:00Z",
+        "resolvedAt": "2026-07-01T07:46:00Z"
+    },
+    {
+        "key": "PAY-ESTIMATE-BOOLEAN",
+        "project": "PAY",
+        "type": "Task",
+        "status": "Done",
+        "estimate": true,
+        "assignee": "Мария Соколова",
+        "inProgressAt": "2026-07-10T09:00:00Z",
+        "resolvedAt": "2026-07-14T11:20:00Z"
+    },
+    {
+        "key": "PAY-1037",
+        "project": "PAY",
+        "type": "Task",
+        "status": "Done",
+        "estimate": 2,
+        "assignee": "Мария Соколова",
+        "inProgressAt": "2026-07-22T10:09:00Z",
+        "resolvedAt": "2026-07-19T18:33:00Z"
+    },
+    {
+        "key": "PAY-MEDIAN-BUG-LOW",
+        "project": "PAY",
+        "type": "Bug",
+        "status": "Done",
+        "estimate": 2,
+        "assignee": "Иван Петров",
+        "inProgressAt": "2026-07-10T09:00:00Z",
+        "resolvedAt": "2026-07-14T11:20:00Z"
+    },
+    {
+        "key": "PAY-1038",
+        "project": "CORE",
+        "type": "Spike",
+        "status": "Closed",
+        "estimate": 10,
+        "assignee": "Иван Петров",
+        "inProgressAt": "2026-07-08T17:20:00Z",
+        "resolvedAt": "2026-07-27T09:04:00Z"
+    },
+    {
+        "key": "PAY-MEDIAN-BUG-HIGH",
+        "project": "PAY",
+        "type": "Bug",
+        "status": "Done",
+        "estimate": 3,
+        "assignee": "Иван Петров",
+        "inProgressAt": "2026-07-10T09:00:00Z",
+        "resolvedAt": "2026-07-14T11:20:00Z"
+    },
+    {
+        "key": "PAY-1039",
+        "project": "WEB",
+        "type": "Task",
+        "status": "Done",
+        "estimate": 6,
+        "assignee": "Пётр Ковалёв",
+        "inProgressAt": "2026-07-11T20:11:00Z",
+        "resolvedAt": "2026-07-14T12:51:00Z"
+    },
+    {
+        "key": "PAY-MEDIAN-BUG-FRACTIONAL",
+        "project": "PAY",
+        "type": "Bug",
+        "status": "Done",
+        "estimate": null,
+        "assignee": "Мария Соколова",
+        "inProgressAt": "2026-07-10T09:00:00Z",
+        "resolvedAt": "2026-07-14T11:20:00Z"
+    },
+    {
+        "key": "PAY-1040",
+        "project": "CORE",
+        "type": "Spike",
+        "status": "Done",
+        "estimate": 2,
+        "assignee": "Ева Мержанова",
+        "inProgressAt": "2026-07-02T13:52:00Z",
+        "resolvedAt": "2026-06-26T12:00:00Z"
+    },
+    {
+        "key": "PAY-MEDIAN-NONE-FOR-TYPE",
+        "project": "PAY",
+        "type": "Chore",
+        "status": "Done",
+        "estimate": null,
+        "assignee": "Иван Петров",
+        "inProgressAt": "2026-07-10T09:00:00Z",
+        "resolvedAt": "2026-07-14T11:20:00Z"
+    },
+    {
+        "key": "PAY-1041",
+        "project": "CORE",
+        "type": "Task",
+        "status": "Done",
+        "estimate": 1,
+        "assignee": "Ева Мержанова",
+        "inProgressAt": "2026-07-31T18:53:00Z",
+        "resolvedAt": "2026-08-27T12:00:00Z"
+    },
+    {
+        "key": "PAY-MEDIAN-NONE-FOR-TYPE-2",
+        "project": "PAY",
+        "type": "Chore",
+        "status": "Done",
+        "assignee": "Иван Петров",
+        "inProgressAt": "2026-07-10T09:00:00Z",
+        "resolvedAt": "2026-07-14T11:20:00Z"
+    },
+    {
+        "key": "PAY-1042",
+        "project": "PAY",
+        "type": "Spike",
+        "status": "Done",
+        "estimate": 8,
+        "assignee": "Пётр Ковалёв",
+        "inProgressAt": "2026-07-16T19:42:00Z",
+        "resolvedAt": "2026-06-04T12:00:00Z"
+    },
+    {
+        "key": "PAY-DUP-1",
+        "project": "PAY",
+        "type": "Task",
+        "status": "Done",
+        "estimate": 4,
+        "assignee": "Ева Мержанова",
+        "inProgressAt": "2026-07-10T09:00:00Z",
+        "resolvedAt": "2026-07-14T11:20:00Z"
+    },
+    {
+        "key": "PAY-1043",
+        "project": "WEB",
+        "type": "Task",
+        "status": "Done",
+        "estimate": 3,
+        "assignee": "Пётр Ковалёв",
+        "inProgressAt": "2026-07-25T16:03:00Z",
+        "resolvedAt": "2026-08-21T12:00:00Z"
+    },
+    {
+        "key": "PAY-DUP-1",
+        "project": "PAY",
+        "type": "Task",
+        "status": "Done",
+        "estimate": 4,
+        "assignee": "Ева Мержанова",
+        "inProgressAt": "2026-07-10T09:00:00Z",
+        "resolvedAt": "2026-07-14T11:20:00Z"
+    },
+    {
+        "key": "PAY-1044",
+        "project": "CORE",
+        "type": "Spike",
+        "status": "Done",
+        "estimate": 13,
+        "assignee": "Иван Петров",
+        "inProgressAt": "2026-07-20T09:32:00Z",
+        "resolvedAt": "2026-06-20T12:00:00Z"
+    },
+    {
+        "key": "PAY-DUP-2",
+        "project": "PAY",
+        "type": "Task",
+        "status": "Done",
+        "estimate": 6,
+        "assignee": "Ева Мержанова",
+        "inProgressAt": "2026-07-10T09:00:00Z",
+        "resolvedAt": "2026-07-14T11:20:00Z"
+    },
+    {
+        "key": "PAY-1045",
+        "project": "CORE",
+        "type": "Task",
+        "status": "Done",
+        "estimate": 3,
+        "assignee": "Мария Соколова",
+        "inProgressAt": "2026-07-26T14:45:00Z",
+        "resolvedAt": "2026-06-21T12:00:00Z"
+    },
+    {
+        "key": "PAY-DUP-2",
+        "project": "PAY",
+        "type": "Task",
+        "status": "Closed",
+        "estimate": 13,
+        "assignee": "Ева Мержанова",
+        "inProgressAt": "2026-07-10T09:00:00Z",
+        "resolvedAt": "2026-07-14T11:20:00Z"
+    },
+    {
+        "key": "PAY-1046",
+        "project": "CORE",
+        "type": "Spike",
+        "status": "Done",
+        "estimate": 6,
+        "assignee": "Пётр Ковалёв",
+        "inProgressAt": "2026-07-18T15:26:00Z",
+        "resolvedAt": "2026-08-08T12:00:00Z"
+    },
+    {
+        "key": "PAY-MALFORMED-NO-STATUS",
+        "project": "PAY",
+        "type": "Task",
+        "estimate": 5,
+        "assignee": "Иван Петров",
+        "inProgressAt": "2026-07-10T09:00:00Z",
+        "resolvedAt": "2026-07-14T11:20:00Z"
+    },
+    {
+        "key": "PAY-1047",
+        "project": "PAY",
+        "type": "Task",
+        "status": "Done",
+        "estimate": 8,
+        "assignee": "Пётр Ковалёв",
+        "inProgressAt": "2026-07-23T12:39:00Z",
+        "resolvedAt": "2026-06-13T12:00:00Z"
+    },
+    {
+        "project": "PAY",
+        "type": "Task",
+        "status": "Done",
+        "estimate": 5,
+        "assignee": "Иван Петров",
+        "inProgressAt": "2026-07-10T09:00:00Z",
+        "resolvedAt": "2026-07-14T11:20:00Z"
+    },
+    {
+        "key": "PAY-1048",
+        "project": "WEB",
+        "type": "Spike",
+        "status": "Done",
+        "estimate": 3,
+        "assignee": "Пётр Ковалёв",
+        "inProgressAt": "2026-07-17T21:28:00Z",
+        "resolvedAt": "2026-06-22T12:00:00Z"
+    },
+    {
+        "key": "PAY-MALFORMED-BAD-DATE",
+        "project": "PAY",
+        "type": "Task",
+        "status": "Done",
+        "estimate": 5,
+        "assignee": "Иван Петров",
+        "inProgressAt": "2026-07-10T09:00:00Z",
+        "resolvedAt": "yesterday afternoon"
+    },
+    {
+        "key": "PAY-1049",
+        "project": "CORE",
+        "type": "Task",
+        "status": "Done",
+        "estimate": 5,
+        "assignee": "Иван Петров",
+        "inProgressAt": "2026-07-06T10:29:00Z",
+        "resolvedAt": "2026-08-27T12:00:00Z"
+    },
+    {
+        "key": "PAY-MALFORMED-STATUS-TYPE",
+        "project": "PAY",
+        "type": "Task",
+        "status": 42,
+        "estimate": 5,
+        "assignee": "Иван Петров",
+        "inProgressAt": "2026-07-10T09:00:00Z",
+        "resolvedAt": "2026-07-14T11:20:00Z"
+    },
+    {
+        "key": "PAY-1050",
+        "project": "PAY",
+        "type": "Spike",
+        "status": "Done",
+        "estimate": 10,
+        "assignee": "Иван Петров",
+        "inProgressAt": "2026-07-31T11:42:00Z",
+        "resolvedAt": "2026-08-24T12:00:00Z"
+    },
+    {
+        "key": "PAY-WARN-1",
+        "project": "PAY",
+        "type": "Task",
+        "status": "Done",
+        "estimate": 7,
+        "assignee": "Иван Петров",
+        "inProgressAt": "2026-07-20T09:00:00Z",
+        "resolvedAt": "2026-07-18T17:00:00Z"
+    },
+    {
+        "key": "PAY-1051",
+        "project": "WEB",
+        "type": "Task",
+        "status": "Done",
+        "estimate": 7,
+        "assignee": "Алексей Абботов",
+        "inProgressAt": "2026-07-22T08:43:00Z",
+        "resolvedAt": "2026-08-17T12:00:00Z"
+    },
+    {
+        "key": "PAY-DUPLICATE-42",
+        "project": "PAY",
+        "type": "Task",
+        "status": "Done",
+        "estimate": 3,
+        "assignee": "Алексей Абботов",
+        "inProgressAt": "2026-07-10T09:00:00Z",
+        "resolvedAt": "2026-07-14T11:20:00Z"
+    },
+    {
+        "key": "PAY-1052",
+        "project": "PAY",
+        "type": "Task",
+        "status": "Open",
+        "estimate": 10,
+        "assignee": "Иван Петров",
+        "inProgressAt": "2026-07-06T16:55:00Z",
+        "resolvedAt": null
+    },
+    {
+        "key": "PAY-GUARD-2",
+        "project": "REJECTED-EXPERIMENTS",
+        "type": "Task",
+        "status": "Done",
+        "estimate": 5,
+        "assignee": "Алексей Абботов",
+        "inProgressAt": "2026-07-10T09:00:00Z",
+        "resolvedAt": "2026-07-14T11:20:00Z"
+    },
+    {
+        "key": "PAY-1053",
+        "project": "CORE",
+        "type": "Task",
+        "status": "In Progress",
+        "estimate": 6,
+        "assignee": "Пётр Ковалёв",
+        "inProgressAt": "2026-07-21T08:19:00Z",
+        "resolvedAt": null
+    },
+    {
+        "key": "PAY-GUARD-3",
+        "project": "PAY",
+        "type": "Task",
+        "status": "Done",
+        "estimate": 5,
+        "assignee": "Ева Мержанова",
+        "inProgressAt": "2026-07-10T09:00:00Z",
+        "resolvedAt": "2026-07-14T11:20:00Z"
+    },
+    {
+        "key": "PAY-1054",
+        "project": "WEB",
+        "type": "Task",
+        "status": "In Review",
+        "estimate": 9,
+        "assignee": "Ева Мержанова",
+        "inProgressAt": "2026-07-02T16:15:00Z",
+        "resolvedAt": null
+    },
+    {
+        "key": "PAY-1055",
+        "project": "WEB",
+        "type": "Task",
+        "status": "In Progress",
+        "estimate": 2,
+        "assignee": "Ева Мержанова",
+        "inProgressAt": "2026-07-06T08:03:00Z",
+        "resolvedAt": null
+    },
+    {
+        "key": "PAY-1056",
+        "project": "PAY",
+        "type": "Task",
+        "status": "In Progress",
+        "estimate": 10,
+        "assignee": "Иван Петров",
+        "inProgressAt": "2026-07-09T16:07:00Z",
+        "resolvedAt": null
+    },
+    {
+        "key": "PAY-1057",
+        "project": "CORE",
+        "type": "Task",
+        "status": "In Review",
+        "estimate": 1,
+        "assignee": "Иван Петров",
+        "inProgressAt": "2026-07-11T08:23:00Z",
+        "resolvedAt": null
+    },
+    {
+        "key": "PAY-1058",
+        "project": "WEB",
+        "type": "Task",
+        "status": "Open",
+        "estimate": 1,
+        "assignee": "Алексей Абботов",
+        "inProgressAt": "2026-07-22T16:51:00Z",
+        "resolvedAt": null
+    },
+    {
+        "key": "PAY-1059",
+        "project": "WEB",
+        "type": "Task",
+        "status": "In Progress",
+        "estimate": 8,
+        "assignee": "Ева Мержанова",
+        "inProgressAt": "2026-07-29T08:07:00Z",
+        "resolvedAt": null
+    }
+]

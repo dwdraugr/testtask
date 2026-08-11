@@ -1,0 +1,32 @@
+[
+    {
+        "name": "Иван Петров",
+        "login": "ipetrov",
+        "fixed": 4000
+    },
+    {
+        "name": "Мария Соколова",
+        "login": "msokolova",
+        "fixed": 4500
+    },
+    {
+        "name": "Пётр Ковалёв",
+        "login": "pkovalev",
+        "fixed": 3800
+    },
+    {
+        "name": "Ева Мержанова",
+        "login": "emerzhanova",
+        "fixed": 4200
+    },
+    {
+        "name": "Алексей Абботов",
+        "login": "abbot",
+        "fixed": 3600
+    },
+    {
+        "name": "Динара Юсупова",
+        "login": "dyusupova",
+        "fixed": 4100
+    }
+]

@@ -1,0 +1,1554 @@
+[
+    {
+        "sha": "015ceca",
+        "author": "emerzhanova",
+        "repo": "payroll",
+        "branch": "main",
+        "date": "2026-07-27T15:50:00Z",
+        "message": "Rename the exclusion reason codes"
+    },
+    {
+        "sha": "5a11eda1",
+        "author": "msokolova",
+        "repo": "payroll",
+        "branch": "main",
+        "date": "2026-07-09T09:15:00Z",
+        "message": "Ordinary work"
+    },
+    {
+        "sha": "847180e",
+        "author": "emerzhanova",
+        "repo": "payroll",
+        "branch": "main",
+        "date": "2026-07-21T14:01:00Z",
+        "message": "Speed up the fixture generator"
+    },
+    {
+        "sha": "5a11eda2",
+        "author": "msokolova",
+        "repo": "payroll",
+        "branch": "main",
+        "date": "2026-07-09T11:40:00Z",
+        "message": "Ordinary work"
+    },
+    {
+        "sha": "c76cc5c",
+        "author": "ipetrov",
+        "repo": "core",
+        "branch": "feature/dda2c6",
+        "date": "2026-07-26T09:56:00Z",
+        "message": "Handle the empty roster"
+    },
+    {
+        "sha": "5a11eda3",
+        "author": "msokolova",
+        "repo": "payroll",
+        "branch": "main",
+        "date": "2026-07-09T14:05:00Z",
+        "message": "Ordinary work"
+    },
+    {
+        "sha": "b8d8867",
+        "author": "ipetrov",
+        "repo": "payroll",
+        "branch": "feature/e4ae4f",
+        "date": "2026-07-27T16:39:00Z",
+        "message": "Drop the unused helper"
+    },
+    {
+        "sha": "5a11eda4",
+        "author": "msokolova",
+        "repo": "payroll",
+        "branch": "main",
+        "date": "2026-07-09T18:30:00Z",
+        "message": "Ordinary work"
+    },
+    {
+        "sha": "57ab9eb",
+        "author": "emerzhanova",
+        "repo": "core",
+        "branch": "feature/ab5dec",
+        "date": "2026-07-09T19:30:00Z",
+        "message": "Document the median rule"
+    },
+    {
+        "sha": "dup10a1",
+        "author": "ipetrov",
+        "repo": "payroll",
+        "branch": "main",
+        "date": "2026-07-13T10:00:00Z",
+        "message": "Ordinary work"
+    },
+    {
+        "sha": "892c7bc",
+        "author": "ipetrov",
+        "repo": "core",
+        "branch": "main",
+        "date": "2026-07-19T18:57:00Z",
+        "message": "Cover the boundary case in tests"
+    },
+    {
+        "sha": "dup10a1",
+        "author": "ipetrov",
+        "repo": "payroll",
+        "branch": "main",
+        "date": "2026-07-13T10:00:00Z",
+        "message": "Ordinary work"
+    },
+    {
+        "sha": "f5f0aec",
+        "author": "abbot",
+        "repo": "payroll-web",
+        "branch": "main",
+        "date": "2026-07-10T13:56:00Z",
+        "message": "Extract the period into its own type"
+    },
+    {
+        "sha": "dup10a1",
+        "author": "ipetrov",
+        "repo": "payroll-web",
+        "branch": "main",
+        "date": "2026-07-13T10:00:00Z",
+        "message": "Ordinary work"
+    },
+    {
+        "sha": "c92859c",
+        "author": "pkovalev",
+        "repo": "payroll",
+        "branch": "main",
+        "date": "2026-07-18T20:27:00Z",
+        "message": "Tidy up the response DTO"
+    },
+    {
+        "sha": "merge001",
+        "author": "ipetrov",
+        "repo": "payroll",
+        "branch": "main",
+        "date": "2026-07-15T12:00:00Z",
+        "message": "Merge branch 'feature/report' into main"
+    },
+    {
+        "sha": "dc6a36c",
+        "author": "emerzhanova",
+        "repo": "payroll",
+        "branch": "feature/b606a7",
+        "date": "2026-07-25T07:58:00Z",
+        "message": "Rename the exclusion reason codes"
+    },
+    {
+        "sha": "merge002",
+        "author": "msokolova",
+        "repo": "payroll",
+        "branch": "main",
+        "date": "2026-07-15T12:00:00Z",
+        "message": "Merge pull request #142 from payroll/exclusions"
+    },
+    {
+        "sha": "1099d14",
+        "author": "abbot",
+        "repo": "payroll-web",
+        "branch": "feature/e76918",
+        "date": "2026-07-24T06:41:00Z",
+        "message": "Speed up the fixture generator"
+    },
+    {
+        "sha": "merge003",
+        "author": "pkovalev",
+        "repo": "payroll",
+        "branch": "main",
+        "date": "2026-07-15T12:00:00Z",
+        "message": "Merge remote-tracking branch 'origin/main'"
+    },
+    {
+        "sha": "4b7c48d",
+        "author": "msokolova",
+        "repo": "payroll-web",
+        "branch": "main",
+        "date": "2026-07-08T17:52:00Z",
+        "message": "Handle the empty roster"
+    },
+    {
+        "sha": "b0741a1",
+        "author": "dependabot[bot]",
+        "repo": "payroll",
+        "branch": "main",
+        "date": "2026-07-15T12:00:00Z",
+        "message": "Bump symfony/console from 8.1.3 to 8.1.4"
+    },
+    {
+        "sha": "6b91805",
+        "author": "emerzhanova",
+        "repo": "core",
+        "branch": "main",
+        "date": "2026-07-05T08:19:00Z",
+        "message": "Drop the unused helper"
+    },
+    {
+        "sha": "b0741a2",
+        "author": "github-actions[bot]",
+        "repo": "payroll",
+        "branch": "main",
+        "date": "2026-07-15T12:00:00Z",
+        "message": "Update generated docs"
+    },
+    {
+        "sha": "0ef39d9",
+        "author": "ipetrov",
+        "repo": "core",
+        "branch": "main",
+        "date": "2026-07-13T11:10:00Z",
+        "message": "Document the median rule"
+    },
+    {
+        "sha": "b0741a3",
+        "author": "renovate[bot]",
+        "repo": "payroll",
+        "branch": "main",
+        "date": "2026-07-15T12:00:00Z",
+        "message": "Update dependency knip to v6"
+    },
+    {
+        "sha": "5c6b169",
+        "author": "emerzhanova",
+        "repo": "core",
+        "branch": "main",
+        "date": "2026-07-13T10:41:00Z",
+        "message": "Cover the boundary case in tests"
+    },
+    {
+        "sha": "b0741a4",
+        "author": "ci-bot",
+        "repo": "payroll",
+        "branch": "main",
+        "date": "2026-07-15T12:00:00Z",
+        "message": "Publish nightly build"
+    },
+    {
+        "sha": "a9fc7ca",
+        "author": "abbot",
+        "repo": "core",
+        "branch": "feature/471a41",
+        "date": "2026-07-19T21:08:00Z",
+        "message": "Extract the period into its own type"
+    },
+    {
+        "sha": "ca5e001",
+        "author": "IPetrov",
+        "repo": "payroll",
+        "branch": "main",
+        "date": "2026-07-16T12:00:00Z",
+        "message": "Ordinary work"
+    },
+    {
+        "sha": "3c5489f",
+        "author": "pkovalev",
+        "repo": "core",
+        "branch": "feature/0833f3",
+        "date": "2026-07-29T12:51:00Z",
+        "message": "Tidy up the response DTO"
+    },
+    {
+        "sha": "unkn0w1",
+        "author": "snezhnov",
+        "repo": "payroll",
+        "branch": "main",
+        "date": "2026-07-17T12:00:00Z",
+        "message": "Ordinary work"
+    },
+    {
+        "sha": "85ecf9a",
+        "author": "emerzhanova",
+        "repo": "core",
+        "branch": "main",
+        "date": "2026-07-03T15:02:00Z",
+        "message": "Rename the exclusion reason codes"
+    },
+    {
+        "sha": "em07y01",
+        "author": "pkovalev",
+        "repo": "payroll",
+        "branch": "main",
+        "date": "2026-07-21T08:00:00Z",
+        "message": ""
+    },
+    {
+        "sha": "2f54877",
+        "author": "emerzhanova",
+        "repo": "payroll",
+        "branch": "main",
+        "date": "2026-07-09T14:09:00Z",
+        "message": "Speed up the fixture generator"
+    },
+    {
+        "sha": "b0und01",
+        "author": "emerzhanova",
+        "repo": "payroll",
+        "branch": "main",
+        "date": "2026-07-01T00:00:00Z",
+        "message": "Ordinary work"
+    },
+    {
+        "sha": "e0fc588",
+        "author": "emerzhanova",
+        "repo": "payroll-web",
+        "branch": "feature/de22e0",
+        "date": "2026-07-23T09:32:00Z",
+        "message": "Handle the empty roster"
+    },
+    {
+        "sha": "b0und02",
+        "author": "emerzhanova",
+        "repo": "payroll",
+        "branch": "main",
+        "date": "2026-07-31T23:59:59Z",
+        "message": "Ordinary work"
+    },
+    {
+        "sha": "249ecb2",
+        "author": "ipetrov",
+        "repo": "payroll-web",
+        "branch": "feature/d868e6",
+        "date": "2026-07-19T16:03:00Z",
+        "message": "Drop the unused helper"
+    },
+    {
+        "sha": "b0und03",
+        "author": "emerzhanova",
+        "repo": "payroll",
+        "branch": "main",
+        "date": "2026-08-01T00:00:00Z",
+        "message": "Ordinary work"
+    },
+    {
+        "sha": "a1e6611",
+        "author": "ipetrov",
+        "repo": "payroll",
+        "branch": "feature/85c5e7",
+        "date": "2026-07-26T19:26:00Z",
+        "message": "Document the median rule"
+    },
+    {
+        "sha": "b0und04",
+        "author": "emerzhanova",
+        "repo": "payroll",
+        "branch": "main",
+        "date": "2026-06-28T12:00:00Z",
+        "message": "Ordinary work"
+    },
+    {
+        "sha": "7447233",
+        "author": "pkovalev",
+        "repo": "payroll-web",
+        "branch": "feature/d2e5fe",
+        "date": "2026-07-23T18:33:00Z",
+        "message": "Cover the boundary case in tests"
+    },
+    {
+        "sha": "b0und05",
+        "author": "emerzhanova",
+        "repo": "payroll",
+        "branch": "main",
+        "date": "2026-08-05T12:00:00Z",
+        "message": "Ordinary work"
+    },
+    {
+        "sha": "fba11aa",
+        "author": "pkovalev",
+        "repo": "payroll-web",
+        "branch": "feature/e3a864",
+        "date": "2026-07-30T13:44:00Z",
+        "message": "Extract the period into its own type"
+    },
+    {
+        "sha": "b0und06",
+        "author": "ipetrov",
+        "repo": "payroll",
+        "branch": "main",
+        "date": "2026-07-22T23:30:00-05:00",
+        "message": "Ordinary work"
+    },
+    {
+        "sha": "abf74d8",
+        "author": "emerzhanova",
+        "repo": "payroll",
+        "branch": "feature/cb76b3",
+        "date": "2026-07-17T20:27:00Z",
+        "message": "Tidy up the response DTO"
+    },
+    {
+        "sha": "guard001",
+        "author": "abbot",
+        "repo": "payroll",
+        "branch": "main",
+        "date": "2026-07-07T10:00:00Z",
+        "message": "Extract the exclusion log"
+    },
+    {
+        "sha": "dbd0d26",
+        "author": "ipetrov",
+        "repo": "core",
+        "branch": "main",
+        "date": "2026-07-15T07:38:00Z",
+        "message": "Rename the exclusion reason codes"
+    },
+    {
+        "sha": "guard002",
+        "author": "ipetrov",
+        "repo": "payroll",
+        "branch": "main",
+        "date": "2026-07-08T10:00:00Z",
+        "message": "Merged config for the merge queue into one file"
+    },
+    {
+        "sha": "fbc1795",
+        "author": "abbot",
+        "repo": "payroll-web",
+        "branch": "main",
+        "date": "2026-07-08T06:21:00Z",
+        "message": "Speed up the fixture generator"
+    },
+    {
+        "sha": "guard003",
+        "author": "pkovalev",
+        "repo": "payroll",
+        "branch": "main",
+        "date": "2026-07-08T14:00:00Z",
+        "message": "Fix bot detection in the commit filter"
+    },
+    {
+        "sha": "6ddd5a7",
+        "author": "emerzhanova",
+        "repo": "payroll",
+        "branch": "feature/660da0",
+        "date": "2026-07-15T17:40:00Z",
+        "message": "Handle the empty roster"
+    },
+    {
+        "sha": "5c356c3",
+        "author": "emerzhanova",
+        "repo": "payroll",
+        "branch": "feature/780444",
+        "date": "2026-07-08T08:39:00Z",
+        "message": "Drop the unused helper"
+    },
+    {
+        "sha": "b8799ba",
+        "author": "msokolova",
+        "repo": "payroll-web",
+        "branch": "main",
+        "date": "2026-07-17T11:10:00Z",
+        "message": "Document the median rule"
+    },
+    {
+        "sha": "6bdfe42",
+        "author": "pkovalev",
+        "repo": "core",
+        "branch": "feature/0e4adc",
+        "date": "2026-07-16T10:05:00Z",
+        "message": "Cover the boundary case in tests"
+    },
+    {
+        "sha": "5c8cd22",
+        "author": "msokolova",
+        "repo": "payroll",
+        "branch": "feature/79b656",
+        "date": "2026-07-29T21:20:00Z",
+        "message": "Extract the period into its own type"
+    },
+    {
+        "sha": "27203cf",
+        "author": "ipetrov",
+        "repo": "core",
+        "branch": "feature/18976f",
+        "date": "2026-07-29T12:11:00Z",
+        "message": "Tidy up the response DTO"
+    },
+    {
+        "sha": "3117618",
+        "author": "pkovalev",
+        "repo": "payroll",
+        "branch": "feature/e7caf8",
+        "date": "2026-07-04T15:38:00Z",
+        "message": "Rename the exclusion reason codes"
+    },
+    {
+        "sha": "5fcd226",
+        "author": "pkovalev",
+        "repo": "core",
+        "branch": "main",
+        "date": "2026-07-28T14:41:00Z",
+        "message": "Speed up the fixture generator"
+    },
+    {
+        "sha": "f0361db",
+        "author": "emerzhanova",
+        "repo": "payroll",
+        "branch": "feature/bf7d2e",
+        "date": "2026-07-20T09:44:00Z",
+        "message": "Handle the empty roster"
+    },
+    {
+        "sha": "7544c77",
+        "author": "pkovalev",
+        "repo": "core",
+        "branch": "main",
+        "date": "2026-07-25T16:15:00Z",
+        "message": "Drop the unused helper"
+    },
+    {
+        "sha": "d698be7",
+        "author": "ipetrov",
+        "repo": "payroll-web",
+        "branch": "feature/ad06c6",
+        "date": "2026-07-20T19:54:00Z",
+        "message": "Document the median rule"
+    },
+    {
+        "sha": "902798e",
+        "author": "abbot",
+        "repo": "payroll-web",
+        "branch": "feature/67963b",
+        "date": "2026-07-11T18:33:00Z",
+        "message": "Cover the boundary case in tests"
+    },
+    {
+        "sha": "843bd55",
+        "author": "msokolova",
+        "repo": "payroll-web",
+        "branch": "feature/dfaa46",
+        "date": "2026-07-25T13:16:00Z",
+        "message": "Extract the period into its own type"
+    },
+    {
+        "sha": "6d53622",
+        "author": "msokolova",
+        "repo": "core",
+        "branch": "feature/3c75d9",
+        "date": "2026-07-20T20:31:00Z",
+        "message": "Tidy up the response DTO"
+    },
+    {
+        "sha": "44eb6da",
+        "author": "ipetrov",
+        "repo": "payroll",
+        "branch": "feature/592f4a",
+        "date": "2026-07-02T07:34:00Z",
+        "message": "Rename the exclusion reason codes"
+    },
+    {
+        "sha": "130f248",
+        "author": "msokolova",
+        "repo": "core",
+        "branch": "main",
+        "date": "2026-07-07T06:45:00Z",
+        "message": "Speed up the fixture generator"
+    },
+    {
+        "sha": "78835ee",
+        "author": "emerzhanova",
+        "repo": "payroll",
+        "branch": "main",
+        "date": "2026-07-31T17:40:00Z",
+        "message": "Handle the empty roster"
+    },
+    {
+        "sha": "082a7d9",
+        "author": "abbot",
+        "repo": "payroll",
+        "branch": "feature/29cc40",
+        "date": "2026-07-09T08:55:00Z",
+        "message": "Drop the unused helper"
+    },
+    {
+        "sha": "56f2c9d",
+        "author": "msokolova",
+        "repo": "core",
+        "branch": "main",
+        "date": "2026-07-02T11:58:00Z",
+        "message": "Document the median rule"
+    },
+    {
+        "sha": "1cdbd84",
+        "author": "pkovalev",
+        "repo": "payroll",
+        "branch": "main",
+        "date": "2026-07-27T10:41:00Z",
+        "message": "Cover the boundary case in tests"
+    },
+    {
+        "sha": "406958e",
+        "author": "emerzhanova",
+        "repo": "payroll",
+        "branch": "feature/2cc533",
+        "date": "2026-07-21T21:56:00Z",
+        "message": "Extract the period into its own type"
+    },
+    {
+        "sha": "998277a",
+        "author": "abbot",
+        "repo": "core",
+        "branch": "main",
+        "date": "2026-07-19T12:51:00Z",
+        "message": "Tidy up the response DTO"
+    },
+    {
+        "sha": "bbc68d2",
+        "author": "msokolova",
+        "repo": "payroll-web",
+        "branch": "feature/5ec3d6",
+        "date": "2026-07-10T15:58:00Z",
+        "message": "Rename the exclusion reason codes"
+    },
+    {
+        "sha": "3f30354",
+        "author": "pkovalev",
+        "repo": "payroll-web",
+        "branch": "main",
+        "date": "2026-07-04T14:57:00Z",
+        "message": "Speed up the fixture generator"
+    },
+    {
+        "sha": "3d713d0",
+        "author": "msokolova",
+        "repo": "payroll-web",
+        "branch": "feature/73abbf",
+        "date": "2026-07-25T09:32:00Z",
+        "message": "Handle the empty roster"
+    },
+    {
+        "sha": "58205e7",
+        "author": "abbot",
+        "repo": "payroll-web",
+        "branch": "main",
+        "date": "2026-07-31T16:31:00Z",
+        "message": "Drop the unused helper"
+    },
+    {
+        "sha": "ae877ec",
+        "author": "ipetrov",
+        "repo": "payroll",
+        "branch": "feature/da060b",
+        "date": "2026-07-08T19:54:00Z",
+        "message": "Document the median rule"
+    },
+    {
+        "sha": "e62bcb8",
+        "author": "emerzhanova",
+        "repo": "core",
+        "branch": "main",
+        "date": "2026-07-04T18:01:00Z",
+        "message": "Cover the boundary case in tests"
+    },
+    {
+        "sha": "58e046d",
+        "author": "emerzhanova",
+        "repo": "payroll-web",
+        "branch": "feature/d334e8",
+        "date": "2026-07-23T13:16:00Z",
+        "message": "Extract the period into its own type"
+    },
+    {
+        "sha": "024c492",
+        "author": "abbot",
+        "repo": "payroll-web",
+        "branch": "feature/6c9bc1",
+        "date": "2026-07-19T20:59:00Z",
+        "message": "Tidy up the response DTO"
+    },
+    {
+        "sha": "af70b16",
+        "author": "abbot",
+        "repo": "payroll",
+        "branch": "feature/2d73e1",
+        "date": "2026-07-29T07:58:00Z",
+        "message": "Rename the exclusion reason codes"
+    },
+    {
+        "sha": "dff833e",
+        "author": "abbot",
+        "repo": "core",
+        "branch": "main",
+        "date": "2026-07-17T06:41:00Z",
+        "message": "Speed up the fixture generator"
+    },
+    {
+        "sha": "75fdb70",
+        "author": "msokolova",
+        "repo": "core",
+        "branch": "main",
+        "date": "2026-07-25T17:44:00Z",
+        "message": "Handle the empty roster"
+    },
+    {
+        "sha": "afcb7d2",
+        "author": "ipetrov",
+        "repo": "payroll",
+        "branch": "main",
+        "date": "2026-07-30T08:03:00Z",
+        "message": "Drop the unused helper"
+    },
+    {
+        "sha": "1dac453",
+        "author": "emerzhanova",
+        "repo": "payroll",
+        "branch": "feature/6fd8c7",
+        "date": "2026-07-09T11:22:00Z",
+        "message": "Document the median rule"
+    },
+    {
+        "sha": "2e27b5b",
+        "author": "msokolova",
+        "repo": "payroll",
+        "branch": "feature/e49b6c",
+        "date": "2026-07-12T10:37:00Z",
+        "message": "Cover the boundary case in tests"
+    },
+    {
+        "sha": "eabcb1b",
+        "author": "abbot",
+        "repo": "payroll-web",
+        "branch": "feature/0d1328",
+        "date": "2026-07-18T21:12:00Z",
+        "message": "Extract the period into its own type"
+    },
+    {
+        "sha": "b611d17",
+        "author": "pkovalev",
+        "repo": "payroll",
+        "branch": "main",
+        "date": "2026-07-09T12:55:00Z",
+        "message": "Tidy up the response DTO"
+    },
+    {
+        "sha": "9accebd",
+        "author": "pkovalev",
+        "repo": "payroll",
+        "branch": "main",
+        "date": "2026-07-17T15:14:00Z",
+        "message": "Rename the exclusion reason codes"
+    },
+    {
+        "sha": "b95ecc6",
+        "author": "pkovalev",
+        "repo": "core",
+        "branch": "main",
+        "date": "2026-07-10T14:33:00Z",
+        "message": "Speed up the fixture generator"
+    },
+    {
+        "sha": "7bcd3e5",
+        "author": "abbot",
+        "repo": "payroll-web",
+        "branch": "main",
+        "date": "2026-07-18T09:36:00Z",
+        "message": "Handle the empty roster"
+    },
+    {
+        "sha": "08c59e3",
+        "author": "msokolova",
+        "repo": "core",
+        "branch": "feature/9bf5ce",
+        "date": "2026-07-22T16:07:00Z",
+        "message": "Drop the unused helper"
+    },
+    {
+        "sha": "7d392f0",
+        "author": "emerzhanova",
+        "repo": "payroll-web",
+        "branch": "main",
+        "date": "2026-07-29T19:50:00Z",
+        "message": "Document the median rule"
+    },
+    {
+        "sha": "a783504",
+        "author": "abbot",
+        "repo": "core",
+        "branch": "feature/a81386",
+        "date": "2026-07-30T18:57:00Z",
+        "message": "Cover the boundary case in tests"
+    },
+    {
+        "sha": "3bdec5a",
+        "author": "abbot",
+        "repo": "payroll",
+        "branch": "feature/ead509",
+        "date": "2026-07-04T13:04:00Z",
+        "message": "Extract the period into its own type"
+    },
+    {
+        "sha": "930a26f",
+        "author": "emerzhanova",
+        "repo": "core",
+        "branch": "main",
+        "date": "2026-07-09T20:35:00Z",
+        "message": "Tidy up the response DTO"
+    },
+    {
+        "sha": "754f627",
+        "author": "emerzhanova",
+        "repo": "payroll-web",
+        "branch": "main",
+        "date": "2026-07-24T07:30:00Z",
+        "message": "Rename the exclusion reason codes"
+    },
+    {
+        "sha": "8d830a9",
+        "author": "abbot",
+        "repo": "core",
+        "branch": "feature/8baf9f",
+        "date": "2026-07-29T06:37:00Z",
+        "message": "Speed up the fixture generator"
+    },
+    {
+        "sha": "e4497d3",
+        "author": "msokolova",
+        "repo": "payroll",
+        "branch": "feature/8a40a2",
+        "date": "2026-07-13T17:32:00Z",
+        "message": "Handle the empty roster"
+    },
+    {
+        "sha": "497baa8",
+        "author": "msokolova",
+        "repo": "payroll",
+        "branch": "main",
+        "date": "2026-07-16T08:35:00Z",
+        "message": "Drop the unused helper"
+    },
+    {
+        "sha": "f4c1eaf",
+        "author": "abbot",
+        "repo": "core",
+        "branch": "feature/2cf001",
+        "date": "2026-07-14T11:26:00Z",
+        "message": "Document the median rule"
+    },
+    {
+        "sha": "4ea5994",
+        "author": "pkovalev",
+        "repo": "core",
+        "branch": "feature/e217f7",
+        "date": "2026-07-13T10:21:00Z",
+        "message": "Cover the boundary case in tests"
+    },
+    {
+        "sha": "5447ce5",
+        "author": "emerzhanova",
+        "repo": "payroll-web",
+        "branch": "main",
+        "date": "2026-07-16T21:40:00Z",
+        "message": "Extract the period into its own type"
+    },
+    {
+        "sha": "a2097b3",
+        "author": "emerzhanova",
+        "repo": "payroll",
+        "branch": "feature/827007",
+        "date": "2026-07-16T12:23:00Z",
+        "message": "Tidy up the response DTO"
+    },
+    {
+        "sha": "d2a241e",
+        "author": "pkovalev",
+        "repo": "payroll",
+        "branch": "feature/6f5430",
+        "date": "2026-07-17T15:54:00Z",
+        "message": "Rename the exclusion reason codes"
+    },
+    {
+        "sha": "3a3e517",
+        "author": "emerzhanova",
+        "repo": "payroll",
+        "branch": "feature/8fdcd5",
+        "date": "2026-07-11T14:13:00Z",
+        "message": "Speed up the fixture generator"
+    },
+    {
+        "sha": "dad69e6",
+        "author": "pkovalev",
+        "repo": "payroll",
+        "branch": "main",
+        "date": "2026-07-24T09:44:00Z",
+        "message": "Handle the empty roster"
+    },
+    {
+        "sha": "738155c",
+        "author": "abbot",
+        "repo": "payroll-web",
+        "branch": "feature/122137",
+        "date": "2026-07-09T16:15:00Z",
+        "message": "Drop the unused helper"
+    },
+    {
+        "sha": "f4e9aea",
+        "author": "abbot",
+        "repo": "payroll-web",
+        "branch": "feature/44228d",
+        "date": "2026-07-11T19:22:00Z",
+        "message": "Document the median rule"
+    },
+    {
+        "sha": "2d5ee9c",
+        "author": "ipetrov",
+        "repo": "core",
+        "branch": "feature/142c33",
+        "date": "2026-07-02T18:45:00Z",
+        "message": "Cover the boundary case in tests"
+    },
+    {
+        "sha": "9b1da6d",
+        "author": "msokolova",
+        "repo": "payroll-web",
+        "branch": "feature/132e6f",
+        "date": "2026-07-06T13:32:00Z",
+        "message": "Extract the period into its own type"
+    },
+    {
+        "sha": "663d88d",
+        "author": "abbot",
+        "repo": "payroll",
+        "branch": "feature/4528b4",
+        "date": "2026-07-29T20:43:00Z",
+        "message": "Tidy up the response DTO"
+    },
+    {
+        "sha": "da21bff",
+        "author": "emerzhanova",
+        "repo": "core",
+        "branch": "feature/bc3d21",
+        "date": "2026-07-24T07:34:00Z",
+        "message": "Rename the exclusion reason codes"
+    },
+    {
+        "sha": "aa09bae",
+        "author": "emerzhanova",
+        "repo": "core",
+        "branch": "feature/a3e29b",
+        "date": "2026-07-20T06:37:00Z",
+        "message": "Speed up the fixture generator"
+    },
+    {
+        "sha": "250c247",
+        "author": "pkovalev",
+        "repo": "payroll",
+        "branch": "feature/d53a13",
+        "date": "2026-07-19T17:48:00Z",
+        "message": "Handle the empty roster"
+    },
+    {
+        "sha": "0444961",
+        "author": "pkovalev",
+        "repo": "core",
+        "branch": "main",
+        "date": "2026-07-12T08:39:00Z",
+        "message": "Drop the unused helper"
+    },
+    {
+        "sha": "130464d",
+        "author": "abbot",
+        "repo": "core",
+        "branch": "feature/45034a",
+        "date": "2026-07-07T11:06:00Z",
+        "message": "Document the median rule"
+    },
+    {
+        "sha": "ef6c6c0",
+        "author": "ipetrov",
+        "repo": "core",
+        "branch": "main",
+        "date": "2026-07-18T10:45:00Z",
+        "message": "Cover the boundary case in tests"
+    },
+    {
+        "sha": "5445004",
+        "author": "ipetrov",
+        "repo": "payroll",
+        "branch": "feature/36a0e2",
+        "date": "2026-07-18T21:12:00Z",
+        "message": "Extract the period into its own type"
+    },
+    {
+        "sha": "91070e5",
+        "author": "emerzhanova",
+        "repo": "core",
+        "branch": "feature/566dcf",
+        "date": "2026-07-14T12:31:00Z",
+        "message": "Tidy up the response DTO"
+    },
+    {
+        "sha": "75c3bf0",
+        "author": "abbot",
+        "repo": "payroll",
+        "branch": "feature/c18786",
+        "date": "2026-07-05T15:26:00Z",
+        "message": "Rename the exclusion reason codes"
+    },
+    {
+        "sha": "fd76c02",
+        "author": "ipetrov",
+        "repo": "payroll",
+        "branch": "main",
+        "date": "2026-07-15T14:13:00Z",
+        "message": "Speed up the fixture generator"
+    },
+    {
+        "sha": "b16c569",
+        "author": "msokolova",
+        "repo": "payroll-web",
+        "branch": "main",
+        "date": "2026-07-21T09:16:00Z",
+        "message": "Handle the empty roster"
+    },
+    {
+        "sha": "3695f0c",
+        "author": "abbot",
+        "repo": "payroll",
+        "branch": "main",
+        "date": "2026-07-06T16:47:00Z",
+        "message": "Drop the unused helper"
+    },
+    {
+        "sha": "e37b7c9",
+        "author": "ipetrov",
+        "repo": "payroll-web",
+        "branch": "main",
+        "date": "2026-07-11T19:14:00Z",
+        "message": "Document the median rule"
+    },
+    {
+        "sha": "292d54d",
+        "author": "emerzhanova",
+        "repo": "payroll",
+        "branch": "feature/c888a2",
+        "date": "2026-07-05T18:09:00Z",
+        "message": "Cover the boundary case in tests"
+    },
+    {
+        "sha": "d121dc2",
+        "author": "msokolova",
+        "repo": "core",
+        "branch": "main",
+        "date": "2026-07-27T13:48:00Z",
+        "message": "Extract the period into its own type"
+    },
+    {
+        "sha": "de5e5c0",
+        "author": "msokolova",
+        "repo": "payroll-web",
+        "branch": "feature/b27d7b",
+        "date": "2026-07-25T20:51:00Z",
+        "message": "Tidy up the response DTO"
+    },
+    {
+        "sha": "cfdb2e8",
+        "author": "pkovalev",
+        "repo": "payroll",
+        "branch": "feature/64f7e8",
+        "date": "2026-07-23T07:34:00Z",
+        "message": "Rename the exclusion reason codes"
+    },
+    {
+        "sha": "6c926e8",
+        "author": "abbot",
+        "repo": "payroll",
+        "branch": "main",
+        "date": "2026-07-21T06:49:00Z",
+        "message": "Speed up the fixture generator"
+    },
+    {
+        "sha": "9a2a6f8",
+        "author": "pkovalev",
+        "repo": "core",
+        "branch": "main",
+        "date": "2026-07-08T17:44:00Z",
+        "message": "Handle the empty roster"
+    },
+    {
+        "sha": "fe9601d",
+        "author": "emerzhanova",
+        "repo": "core",
+        "branch": "main",
+        "date": "2026-07-10T08:31:00Z",
+        "message": "Drop the unused helper"
+    },
+    {
+        "sha": "416f6b4",
+        "author": "ipetrov",
+        "repo": "core",
+        "branch": "feature/c6c8b8",
+        "date": "2026-07-24T11:42:00Z",
+        "message": "Document the median rule"
+    },
+    {
+        "sha": "5ddb936",
+        "author": "pkovalev",
+        "repo": "payroll",
+        "branch": "feature/59c06b",
+        "date": "2026-07-12T10:01:00Z",
+        "message": "Cover the boundary case in tests"
+    },
+    {
+        "sha": "3a18010",
+        "author": "abbot",
+        "repo": "payroll",
+        "branch": "main",
+        "date": "2026-07-20T21:12:00Z",
+        "message": "Extract the period into its own type"
+    },
+    {
+        "sha": "5675311",
+        "author": "msokolova",
+        "repo": "payroll",
+        "branch": "feature/6b4889",
+        "date": "2026-07-08T12:27:00Z",
+        "message": "Tidy up the response DTO"
+    },
+    {
+        "sha": "10b35c8",
+        "author": "ipetrov",
+        "repo": "payroll-web",
+        "branch": "main",
+        "date": "2026-07-21T15:46:00Z",
+        "message": "Rename the exclusion reason codes"
+    },
+    {
+        "sha": "776ba99",
+        "author": "msokolova",
+        "repo": "payroll",
+        "branch": "feature/1d6c16",
+        "date": "2026-07-23T14:05:00Z",
+        "message": "Speed up the fixture generator"
+    },
+    {
+        "sha": "7fc4c86",
+        "author": "pkovalev",
+        "repo": "payroll-web",
+        "branch": "main",
+        "date": "2026-07-21T09:44:00Z",
+        "message": "Handle the empty roster"
+    },
+    {
+        "sha": "e8660c9",
+        "author": "abbot",
+        "repo": "payroll-web",
+        "branch": "main",
+        "date": "2026-07-15T16:47:00Z",
+        "message": "Drop the unused helper"
+    },
+    {
+        "sha": "0626f69",
+        "author": "ipetrov",
+        "repo": "payroll-web",
+        "branch": "feature/393547",
+        "date": "2026-07-20T19:26:00Z",
+        "message": "Document the median rule"
+    },
+    {
+        "sha": "88fc629",
+        "author": "abbot",
+        "repo": "payroll",
+        "branch": "feature/c1b655",
+        "date": "2026-07-27T18:41:00Z",
+        "message": "Cover the boundary case in tests"
+    },
+    {
+        "sha": "59c5953",
+        "author": "msokolova",
+        "repo": "payroll-web",
+        "branch": "feature/7bcb05",
+        "date": "2026-07-13T13:56:00Z",
+        "message": "Extract the period into its own type"
+    },
+    {
+        "sha": "559c62a",
+        "author": "emerzhanova",
+        "repo": "core",
+        "branch": "feature/2d1372",
+        "date": "2026-07-30T20:31:00Z",
+        "message": "Tidy up the response DTO"
+    },
+    {
+        "sha": "b0ee97e",
+        "author": "emerzhanova",
+        "repo": "core",
+        "branch": "feature/139aaf",
+        "date": "2026-07-20T07:18:00Z",
+        "message": "Rename the exclusion reason codes"
+    },
+    {
+        "sha": "05c2ae9",
+        "author": "ipetrov",
+        "repo": "core",
+        "branch": "feature/22f8cc",
+        "date": "2026-07-22T06:53:00Z",
+        "message": "Speed up the fixture generator"
+    },
+    {
+        "sha": "ef58625",
+        "author": "abbot",
+        "repo": "core",
+        "branch": "feature/413922",
+        "date": "2026-07-23T17:44:00Z",
+        "message": "Handle the empty roster"
+    },
+    {
+        "sha": "67ca37d",
+        "author": "abbot",
+        "repo": "payroll-web",
+        "branch": "feature/4c94ed",
+        "date": "2026-07-17T08:35:00Z",
+        "message": "Drop the unused helper"
+    },
+    {
+        "sha": "2380155",
+        "author": "abbot",
+        "repo": "core",
+        "branch": "main",
+        "date": "2026-07-28T11:50:00Z",
+        "message": "Document the median rule"
+    },
+    {
+        "sha": "4dfbaa4",
+        "author": "ipetrov",
+        "repo": "core",
+        "branch": "main",
+        "date": "2026-07-02T10:25:00Z",
+        "message": "Cover the boundary case in tests"
+    },
+    {
+        "sha": "9bd9ccf",
+        "author": "msokolova",
+        "repo": "payroll-web",
+        "branch": "feature/93e6d4",
+        "date": "2026-07-04T21:56:00Z",
+        "message": "Extract the period into its own type"
+    },
+    {
+        "sha": "cb2228e",
+        "author": "ipetrov",
+        "repo": "core",
+        "branch": "feature/cae31c",
+        "date": "2026-07-03T12:35:00Z",
+        "message": "Tidy up the response DTO"
+    },
+    {
+        "sha": "b61a779",
+        "author": "abbot",
+        "repo": "payroll-web",
+        "branch": "feature/e279c9",
+        "date": "2026-07-29T15:34:00Z",
+        "message": "Rename the exclusion reason codes"
+    },
+    {
+        "sha": "d62ddf3",
+        "author": "abbot",
+        "repo": "payroll-web",
+        "branch": "feature/7fa423",
+        "date": "2026-07-08T14:49:00Z",
+        "message": "Speed up the fixture generator"
+    },
+    {
+        "sha": "1e4a163",
+        "author": "ipetrov",
+        "repo": "core",
+        "branch": "feature/1ff14d",
+        "date": "2026-07-01T09:36:00Z",
+        "message": "Handle the empty roster"
+    },
+    {
+        "sha": "7c91faa",
+        "author": "msokolova",
+        "repo": "payroll",
+        "branch": "feature/c8ad66",
+        "date": "2026-07-24T16:31:00Z",
+        "message": "Drop the unused helper"
+    },
+    {
+        "sha": "e0bd27b",
+        "author": "abbot",
+        "repo": "core",
+        "branch": "main",
+        "date": "2026-07-21T19:14:00Z",
+        "message": "Document the median rule"
+    },
+    {
+        "sha": "12fea3b",
+        "author": "msokolova",
+        "repo": "payroll-web",
+        "branch": "feature/9e705a",
+        "date": "2026-07-29T18:45:00Z",
+        "message": "Cover the boundary case in tests"
+    },
+    {
+        "sha": "9d81cf9",
+        "author": "ipetrov",
+        "repo": "core",
+        "branch": "main",
+        "date": "2026-07-20T13:40:00Z",
+        "message": "Extract the period into its own type"
+    },
+    {
+        "sha": "8e68592",
+        "author": "pkovalev",
+        "repo": "core",
+        "branch": "feature/b15df7",
+        "date": "2026-07-23T20:27:00Z",
+        "message": "Tidy up the response DTO"
+    },
+    {
+        "sha": "c77c790",
+        "author": "emerzhanova",
+        "repo": "payroll-web",
+        "branch": "feature/0abab8",
+        "date": "2026-07-14T07:34:00Z",
+        "message": "Rename the exclusion reason codes"
+    },
+    {
+        "sha": "816919d",
+        "author": "pkovalev",
+        "repo": "payroll",
+        "branch": "feature/914806",
+        "date": "2026-07-25T06:41:00Z",
+        "message": "Speed up the fixture generator"
+    },
+    {
+        "sha": "8e424f9",
+        "author": "msokolova",
+        "repo": "core",
+        "branch": "feature/d9dd63",
+        "date": "2026-07-12T17:12:00Z",
+        "message": "Handle the empty roster"
+    },
+    {
+        "sha": "3142a3c",
+        "author": "pkovalev",
+        "repo": "payroll-web",
+        "branch": "feature/3129fe",
+        "date": "2026-07-05T08:39:00Z",
+        "message": "Drop the unused helper"
+    },
+    {
+        "sha": "38e5ff2",
+        "author": "ipetrov",
+        "repo": "core",
+        "branch": "main",
+        "date": "2026-07-23T11:42:00Z",
+        "message": "Document the median rule"
+    },
+    {
+        "sha": "2a8e785",
+        "author": "emerzhanova",
+        "repo": "core",
+        "branch": "feature/728e9d",
+        "date": "2026-07-10T10:21:00Z",
+        "message": "Cover the boundary case in tests"
+    },
+    {
+        "sha": "67ddac0",
+        "author": "pkovalev",
+        "repo": "payroll",
+        "branch": "main",
+        "date": "2026-07-25T21:44:00Z",
+        "message": "Extract the period into its own type"
+    },
+    {
+        "sha": "d21ca25",
+        "author": "emerzhanova",
+        "repo": "core",
+        "branch": "main",
+        "date": "2026-07-16T12:51:00Z",
+        "message": "Tidy up the response DTO"
+    },
+    {
+        "sha": "e747c72",
+        "author": "ipetrov",
+        "repo": "payroll",
+        "branch": "feature/8be42a",
+        "date": "2026-07-15T15:46:00Z",
+        "message": "Rename the exclusion reason codes"
+    },
+    {
+        "sha": "fe59fa7",
+        "author": "pkovalev",
+        "repo": "payroll",
+        "branch": "main",
+        "date": "2026-07-12T14:13:00Z",
+        "message": "Speed up the fixture generator"
+    },
+    {
+        "sha": "0c914d2",
+        "author": "abbot",
+        "repo": "payroll",
+        "branch": "feature/50eac7",
+        "date": "2026-07-21T09:56:00Z",
+        "message": "Handle the empty roster"
+    },
+    {
+        "sha": "6d3e5ac",
+        "author": "ipetrov",
+        "repo": "core",
+        "branch": "feature/e6e580",
+        "date": "2026-07-19T16:59:00Z",
+        "message": "Drop the unused helper"
+    },
+    {
+        "sha": "2a0e896",
+        "author": "abbot",
+        "repo": "payroll-web",
+        "branch": "main",
+        "date": "2026-07-11T19:02:00Z",
+        "message": "Document the median rule"
+    },
+    {
+        "sha": "387e84d",
+        "author": "msokolova",
+        "repo": "payroll-web",
+        "branch": "feature/713f3a",
+        "date": "2026-07-11T18:29:00Z",
+        "message": "Cover the boundary case in tests"
+    },
+    {
+        "sha": "0eacd31",
+        "author": "emerzhanova",
+        "repo": "payroll",
+        "branch": "main",
+        "date": "2026-08-04T12:00:00Z",
+        "message": "Tidy up the response DTO"
+    },
+    {
+        "sha": "5a2f907",
+        "author": "msokolova",
+        "repo": "payroll",
+        "branch": "feature/184ffa",
+        "date": "2026-08-26T12:00:00Z",
+        "message": "Speed up the fixture generator"
+    },
+    {
+        "sha": "6d26ccc",
+        "author": "pkovalev",
+        "repo": "core",
+        "branch": "feature/9e0d50",
+        "date": "2026-08-28T12:00:00Z",
+        "message": "Drop the unused helper"
+    },
+    {
+        "sha": "1a2f8b7",
+        "author": "ipetrov",
+        "repo": "core",
+        "branch": "main",
+        "date": "2026-08-22T12:00:00Z",
+        "message": "Cover the boundary case in tests"
+    },
+    {
+        "sha": "9a60da2",
+        "author": "emerzhanova",
+        "repo": "payroll-web",
+        "branch": "main",
+        "date": "2026-08-24T12:00:00Z",
+        "message": "Tidy up the response DTO"
+    },
+    {
+        "sha": "e528194",
+        "author": "pkovalev",
+        "repo": "payroll",
+        "branch": "feature/50ab71",
+        "date": "2026-06-26T12:00:00Z",
+        "message": "Speed up the fixture generator"
+    },
+    {
+        "sha": "029b0fc",
+        "author": "msokolova",
+        "repo": "payroll-web",
+        "branch": "main",
+        "date": "2026-08-12T12:00:00Z",
+        "message": "Drop the unused helper"
+    },
+    {
+        "sha": "cbef38c",
+        "author": "emerzhanova",
+        "repo": "payroll",
+        "branch": "main",
+        "date": "2026-06-26T12:00:00Z",
+        "message": "Cover the boundary case in tests"
+    },
+    {
+        "sha": "dbea964",
+        "author": "msokolova",
+        "repo": "payroll-web",
+        "branch": "feature/11c71d",
+        "date": "2026-06-24T12:00:00Z",
+        "message": "Tidy up the response DTO"
+    },
+    {
+        "sha": "fe2bc65",
+        "author": "pkovalev",
+        "repo": "payroll-web",
+        "branch": "feature/5120ad",
+        "date": "2026-06-30T12:00:00Z",
+        "message": "Speed up the fixture generator"
+    },
+    {
+        "sha": "1091afc",
+        "author": "abbot",
+        "repo": "payroll",
+        "branch": "main",
+        "date": "2026-08-28T12:00:00Z",
+        "message": "Drop the unused helper"
+    },
+    {
+        "sha": "9615972",
+        "author": "abbot",
+        "repo": "payroll-web",
+        "branch": "main",
+        "date": "2026-08-14T12:00:00Z",
+        "message": "Cover the boundary case in tests"
+    },
+    {
+        "sha": "aac9662",
+        "author": "ipetrov",
+        "repo": "payroll-web",
+        "branch": "main",
+        "date": "2026-08-04T12:00:00Z",
+        "message": "Tidy up the response DTO"
+    },
+    {
+        "sha": "00144b6",
+        "author": "ipetrov",
+        "repo": "payroll",
+        "branch": "main",
+        "date": "2026-08-06T12:00:00Z",
+        "message": "Speed up the fixture generator"
+    },
+    {
+        "sha": "b746ecd",
+        "author": "abbot",
+        "repo": "core",
+        "branch": "main",
+        "date": "2026-08-04T12:00:00Z",
+        "message": "Drop the unused helper"
+    },
+    {
+        "sha": "d9585e2",
+        "author": "ipetrov",
+        "repo": "payroll-web",
+        "branch": "feature/2d8dfc",
+        "date": "2026-06-08T12:00:00Z",
+        "message": "Cover the boundary case in tests"
+    },
+    {
+        "sha": "8c18cec",
+        "author": "pkovalev",
+        "repo": "payroll",
+        "branch": "feature/0f6a92",
+        "date": "2026-08-28T12:00:00Z",
+        "message": "Tidy up the response DTO"
+    },
+    {
+        "sha": "0d8a25d",
+        "author": "abbot",
+        "repo": "payroll-web",
+        "branch": "feature/d31cbc",
+        "date": "2026-06-12T12:00:00Z",
+        "message": "Speed up the fixture generator"
+    }
+]
