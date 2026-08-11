@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
-use App\Json\JsonDecoder;
-use App\Json\SourceFileException;
 use App\Payroll\InvalidPeriodException;
 use App\Payroll\PayrollCalculator;
 use App\Payroll\Period;
-use App\Repository\JsonDataSource;
+use App\Reader\JsonDataSource;
+use App\Reader\JsonDecoder;
+use App\Reader\SourceFileException;
 
 use function is_string;
 

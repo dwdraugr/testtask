@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Payroll;
+namespace App\Payroll\Exclusion;
 
 /**
  * Why a commit did not count towards anybody's activity.

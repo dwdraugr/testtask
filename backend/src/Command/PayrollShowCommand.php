@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 namespace App\Command;
 
-use App\Dto\DeveloperRow;
-use App\Dto\ReasonGroup;
-use App\Json\JsonDecoder;
-use App\Json\SourceFileException;
 use App\Payroll\InvalidPeriodException;
 use App\Payroll\PayrollCalculator;
 use App\Payroll\Period;
-use App\Repository\JsonDataSource;
+use App\Reader\JsonDataSource;
+use App\Reader\JsonDecoder;
+use App\Reader\SourceFileException;
+use App\Response\DeveloperRow;
+use App\Response\ReasonGroup;
 
 use function count;
 use function is_string;

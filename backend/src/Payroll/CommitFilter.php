@@ -4,7 +4,8 @@ declare(strict_types=1);
 
 namespace App\Payroll;
 
-use App\Model\Commit;
+use App\Payroll\Exclusion\CommitExclusionReason;
+use App\Record\Commit;
 
 /**
  * Decides whether a commit counts towards somebody's activity.

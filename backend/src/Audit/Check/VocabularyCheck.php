@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace App\Audit\Check;
 
 use App\Audit\Finding;
-use App\Model\Dataset;
 use App\Payroll\DeveloperDirectory;
+use App\Record\Dataset;
 
 use function in_array;
 use function sprintf;

@@ -4,7 +4,8 @@ declare(strict_types=1);
 
 namespace App\Payroll;
 
-use App\Model\Developer;
+use App\Payroll\Exclusion\TaskExclusionReason;
+use App\Record\Developer;
 
 /**
  * What the rules concluded about one task.

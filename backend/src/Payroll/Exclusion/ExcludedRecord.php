@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Payroll;
+namespace App\Payroll\Exclusion;
 
 /**
  * One record kept out of the calculation.

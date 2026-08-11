@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Model;
+namespace App\Record;
 
 /**
  * A source record that could not be hydrated.

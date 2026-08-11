@@ -2,22 +2,15 @@
 
 declare(strict_types=1);
 
-namespace App\Repository;
+namespace App\Reader;
 
-use App\Json\FieldMap;
-use App\Json\JsonDecoder;
-use App\Json\MalformedRecordException;
-use App\Json\ReadObservations;
-use App\Json\RecordReader;
-use App\Json\SourceFileException;
-use App\Json\SourceObservations;
-use App\Model\Commit;
-use App\Model\Dataset;
-use App\Model\Developer;
-use App\Model\MalformedRecord;
-use App\Model\RecordSource;
-use App\Model\Task;
 use App\Payroll\DeveloperDirectory;
+use App\Record\Commit;
+use App\Record\Dataset;
+use App\Record\Developer;
+use App\Record\MalformedRecord;
+use App\Record\RecordSource;
+use App\Record\Task;
 
 use function sprintf;
 

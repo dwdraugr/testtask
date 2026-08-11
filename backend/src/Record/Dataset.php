@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace App\Model;
+namespace App\Record;
 
-use App\Json\SourceObservations;
+use App\Reader\SourceObservations;
 
 /**
  * Everything the calculation reads, hydrated and checked.

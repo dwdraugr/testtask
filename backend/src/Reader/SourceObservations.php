@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace App\Json;
+namespace App\Reader;
 
-use App\Model\RecordSource;
+use App\Record\RecordSource;
 
 /**
  * What the reader noticed in each of the three files.

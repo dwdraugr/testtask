@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace App\Tests\Repository;
 
-use App\Json\JsonDecoder;
-use App\Json\SourceFileException;
-use App\Model\Dataset;
-use App\Model\MalformedRecord;
-use App\Model\RecordSource;
-use App\Model\Task;
-use App\Repository\JsonDataSource;
+use App\Reader\JsonDataSource;
+use App\Reader\JsonDecoder;
+use App\Reader\SourceFileException;
+use App\Record\Dataset;
+use App\Record\MalformedRecord;
+use App\Record\RecordSource;
+use App\Record\Task;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Json;
+namespace App\Reader;
 
 use function is_array;
 

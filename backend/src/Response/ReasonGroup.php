@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace App\Dto;
+namespace App\Response;
 
-use App\Payroll\ExcludedRecord;
+use App\Payroll\Exclusion\ExcludedRecord;
 
 use function count;
 

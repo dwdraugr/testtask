@@ -7,9 +7,9 @@ namespace App\Command;
 use App\Audit\DatasetAudit;
 use App\Audit\Finding;
 use App\Audit\FindingLevel;
-use App\Json\JsonDecoder;
-use App\Json\SourceFileException;
-use App\Repository\JsonDataSource;
+use App\Reader\JsonDataSource;
+use App\Reader\JsonDecoder;
+use App\Reader\SourceFileException;
 
 use function is_string;
 use function sprintf;

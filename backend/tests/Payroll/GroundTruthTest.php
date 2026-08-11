@@ -9,11 +9,11 @@ use App\Fixtures\ExpectedDeveloper;
 use App\Fixtures\GeneratedDataset;
 use App\Fixtures\Outcome;
 use App\Fixtures\SeededRandom;
-use App\Json\JsonDecoder;
-use App\Model\Dataset;
 use App\Payroll\PayrollCalculator;
 use App\Payroll\Period;
-use App\Repository\JsonDataSource;
+use App\Reader\JsonDataSource;
+use App\Reader\JsonDecoder;
+use App\Record\Dataset;
 
 use function count;
 
@@ -182,7 +182,7 @@ final class GroundTruthTest extends TestCase
      * Written to a temporary directory and read back through the real data
      * source, so hydration is part of what is being checked rather than bypassed.
      */
-    private function calculate(GeneratedDataset $generated): \App\Dto\PayrollResult
+    private function calculate(GeneratedDataset $generated): \App\Response\PayrollResult
     {
         $dir = sys_get_temp_dir().'/payroll-ground-truth-'.self::SEED;
 

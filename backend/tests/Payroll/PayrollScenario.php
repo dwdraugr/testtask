@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 namespace App\Tests\Payroll;
 
-use App\Dto\PayrollResult;
-use App\Json\ReadObservations;
-use App\Json\SourceObservations;
-use App\Model\Commit;
-use App\Model\Dataset;
-use App\Model\Developer;
-use App\Model\Task;
 use App\Payroll\PayrollCalculator;
 use App\Payroll\Period;
+use App\Reader\ReadObservations;
+use App\Reader\SourceObservations;
+use App\Record\Commit;
+use App\Record\Dataset;
+use App\Record\Developer;
+use App\Record\Task;
+use App\Response\PayrollResult;
 use DateTimeImmutable;
 use DateTimeZone;
 

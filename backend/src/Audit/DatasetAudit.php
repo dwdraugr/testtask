@@ -8,8 +8,8 @@ use App\Audit\Check\FieldNameCheck;
 use App\Audit\Check\RosterCheck;
 use App\Audit\Check\ShapeCheck;
 use App\Audit\Check\VocabularyCheck;
-use App\Model\Dataset;
 use App\Payroll\DeveloperDirectory;
+use App\Record\Dataset;
 
 /**
  * Asks whether the source files mean what the calculation assumes.

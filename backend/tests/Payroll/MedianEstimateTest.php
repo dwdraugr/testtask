@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Tests\Payroll;
 
+use App\Payroll\Exclusion\TaskExclusionReason;
 use App\Payroll\PayrollCalculator;
-use App\Payroll\TaskExclusionReason;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 

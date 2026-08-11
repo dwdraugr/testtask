@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace App\Tests\Payroll;
 
-use App\Json\JsonDecoder;
-use App\Json\SourceFileException;
+use App\Payroll\Exclusion\TaskExclusionReason;
 use App\Payroll\PayrollCalculator;
 use App\Payroll\Period;
-use App\Payroll\TaskExclusionReason;
-use App\Repository\JsonDataSource;
+use App\Reader\JsonDataSource;
+use App\Reader\JsonDecoder;
+use App\Reader\SourceFileException;
 
 use const JSON_THROW_ON_ERROR;
 
@@ -195,7 +195,7 @@ final class DirtyIdentifiersTest extends TestCase
      * @param list<array<string, mixed>> $tasks
      * @param list<array<string, mixed>> $commits
      */
-    private function calculate(array $devs, array $tasks, array $commits = []): \App\Dto\PayrollResult
+    private function calculate(array $devs, array $tasks, array $commits = []): \App\Response\PayrollResult
     {
         $dir = sys_get_temp_dir().'/payroll-identifiers-'.md5(serialize([$devs, $tasks, $commits]));
 

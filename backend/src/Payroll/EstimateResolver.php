@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Payroll;
 
-use App\Model\Task;
+use App\Record\Task;
 
 use function count;
 

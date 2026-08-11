@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace App\Tests\Payroll;
 
+use App\Payroll\Exclusion\TaskExclusionReason;
 use App\Payroll\InvalidPeriodException;
 use App\Payroll\Period;
-use App\Payroll\TaskExclusionReason;
 use DateTimeImmutable;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;

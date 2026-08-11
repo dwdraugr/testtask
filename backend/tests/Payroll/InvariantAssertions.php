@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 namespace App\Tests\Payroll;
 
-use App\Dto\PayrollResult;
-use App\Model\Dataset;
-use App\Model\MalformedRecord;
-use App\Model\RecordSource;
-use App\Model\Task;
-use App\Payroll\CommitExclusionReason;
+use App\Payroll\Exclusion\CommitExclusionReason;
+use App\Payroll\Exclusion\TaskExclusionReason;
 use App\Payroll\Period;
-use App\Payroll\TaskExclusionReason;
+use App\Record\Dataset;
+use App\Record\MalformedRecord;
+use App\Record\RecordSource;
+use App\Record\Task;
+use App\Response\PayrollResult;
 
 use function count;
 

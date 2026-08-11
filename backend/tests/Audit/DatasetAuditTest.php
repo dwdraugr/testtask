@@ -7,8 +7,8 @@ namespace App\Tests\Audit;
 use App\Audit\DatasetAudit;
 use App\Audit\Finding;
 use App\Audit\FindingLevel;
-use App\Json\JsonDecoder;
-use App\Repository\JsonDataSource;
+use App\Reader\JsonDataSource;
+use App\Reader\JsonDecoder;
 
 use function count;
 

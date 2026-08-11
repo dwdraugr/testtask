@@ -23,5 +23,5 @@ services:
         resource: '../src/'
         exclude:
             - '../src/Kernel.php'
-            - '../src/Model/'
-            - '../src/Dto/'
+            - '../src/Record/'
+            - '../src/Response/'

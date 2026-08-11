@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace App\Audit\Check;
 
 use App\Audit\Finding;
-use App\Model\Dataset;
-use App\Model\MalformedRecord;
 use App\Payroll\DeveloperDirectory;
+use App\Record\Dataset;
+use App\Record\MalformedRecord;
 
 use function array_slice;
 use function count;

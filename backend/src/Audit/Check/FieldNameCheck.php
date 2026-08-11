@@ -5,11 +5,11 @@ declare(strict_types=1);
 namespace App\Audit\Check;
 
 use App\Audit\Finding;
-use App\Json\FieldMap;
-use App\Json\ReadObservations;
-use App\Model\Dataset;
-use App\Model\RecordSource;
 use App\Payroll\DeveloperDirectory;
+use App\Reader\FieldMap;
+use App\Reader\ReadObservations;
+use App\Record\Dataset;
+use App\Record\RecordSource;
 
 use function array_slice;
 use function count;

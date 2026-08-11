@@ -49,7 +49,7 @@ parameters:
             function: 'json_decode()'
             message: 'decode through JsonDecoder so malformed input becomes an exclusion, not a crash'
             allowIn:
-                - src/Json/JsonDecoder.php
+                - src/Reader/JsonDecoder.php
                 - tests/*
 
     shipmonkRules:

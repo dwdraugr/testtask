@@ -4,12 +4,13 @@ declare(strict_types=1);
 
 namespace App\Payroll;
 
-use App\Dto\DeveloperRow;
-use App\Dto\ExclusionReport;
-use App\Dto\PayrollResult;
-use App\Dto\Totals;
-use App\Model\Dataset;
-use App\Model\Developer;
+use App\Payroll\Exclusion\ExclusionLog;
+use App\Record\Dataset;
+use App\Record\Developer;
+use App\Response\DeveloperRow;
+use App\Response\ExclusionReport;
+use App\Response\PayrollResult;
+use App\Response\Totals;
 
 use const ARRAY_FILTER_USE_KEY;
 

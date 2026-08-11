@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace App\Payroll;
+namespace App\Payroll\Exclusion;
 
-use App\Model\Commit;
-use App\Model\MalformedRecord;
-use App\Model\RecordSource;
-use App\Model\Task;
+use App\Record\Commit;
+use App\Record\MalformedRecord;
+use App\Record\RecordSource;
+use App\Record\Task;
 
 use function sprintf;
 

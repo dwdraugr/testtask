@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Model;
+namespace App\Record;
 
 /**
  * One person on the payroll roster.

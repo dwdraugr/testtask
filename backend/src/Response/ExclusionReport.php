@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace App\Dto;
+namespace App\Response;
 
-use App\Payroll\CommitExclusionReason;
-use App\Payroll\ExcludedRecord;
-use App\Payroll\ExclusionLog;
-use App\Payroll\TaskExclusionReason;
+use App\Payroll\Exclusion\CommitExclusionReason;
+use App\Payroll\Exclusion\ExcludedRecord;
+use App\Payroll\Exclusion\ExclusionLog;
+use App\Payroll\Exclusion\TaskExclusionReason;
 
 use function count;
 

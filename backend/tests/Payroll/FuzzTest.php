@@ -6,11 +6,11 @@ namespace App\Tests\Payroll;
 
 use App\Fixtures\DatasetBuilder;
 use App\Fixtures\SeededRandom;
-use App\Json\JsonDecoder;
-use App\Json\SourceFileException;
 use App\Payroll\PayrollCalculator;
 use App\Payroll\Period;
-use App\Repository\JsonDataSource;
+use App\Reader\JsonDataSource;
+use App\Reader\JsonDecoder;
+use App\Reader\SourceFileException;
 
 use function count;
 use function is_string;
@@ -349,7 +349,7 @@ final class FuzzTest extends TestCase
         return $dir;
     }
 
-    private function calculate(string $dir): \App\Dto\PayrollResult
+    private function calculate(string $dir): \App\Response\PayrollResult
     {
         $dataset = new JsonDataSource(new JsonDecoder(), $dir)->load();
 

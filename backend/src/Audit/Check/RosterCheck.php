@@ -6,8 +6,8 @@ namespace App\Audit\Check;
 
 use App\Audit\Finding;
 use App\Audit\StringDistance;
-use App\Model\Dataset;
 use App\Payroll\DeveloperDirectory;
+use App\Record\Dataset;
 
 use function array_slice;
 use function count;
