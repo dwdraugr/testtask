@@ -27,7 +27,7 @@ status or resolution date. A task of a type with no median is not payable.
 | Type | Median |
 | --- | --- |
 | Bug | 2.5 |
-| Spike | 8.5 |
+| Spike | 9 |
 | Task | 5 |
 | Chore | *none — no Chore task carries a usable estimate* |
 
@@ -36,13 +36,13 @@ status or resolution date. A task of a type with no median is not payable.
 
 | Developer | Tasks | Points | Piece | Fixed | Total | Active days | Commits |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Иван Петров | 28 | 1151.5 | $28,787.50 | $4,000.00 | $32,787.50 | 19 | 32 |
-| Мария Соколова | 15 | 79.5 | $1,987.50 | $4,500.00 | $6,487.50 | 20 | 30 |
-| Пётр Ковалёв | 9 | 68 | $1,700.00 | $3,800.00 | $5,500.00 | 19 | 29 |
-| Ева Мержанова | 11 | 66 | $1,650.00 | $4,200.00 | $5,850.00 | 22 | 36 |
-| Алексей Абботов | 9 | 59 | $1,475.00 | $3,600.00 | $5,075.00 | 22 | 36 |
+| Иван Петров | 23 | 1115.5 | $27,887.50 | $4,000.00 | $31,887.50 | 21 | 35 |
+| Мария Соколова | 14 | 71.5 | $1,787.50 | $4,500.00 | $6,287.50 | 16 | 33 |
+| Пётр Ковалёв | 10 | 65 | $1,625.00 | $3,800.00 | $5,425.00 | 21 | 35 |
+| Ева Мержанова | 13 | 82 | $2,050.00 | $4,200.00 | $6,250.00 | 21 | 37 |
+| Алексей Абботов | 12 | 75 | $1,875.00 | $3,600.00 | $5,475.00 | 16 | 23 |
 | Динара Юсупова | 0 | 0 | $0.00 | $4,100.00 | $4,100.00 | 0 | 0 |
-| **Totals** | **72** | **1424** | **$35,600.00** | **$24,200.00** | **$59,800.00** | | |
+| **Totals** | **72** | **1409** | **$35,225.00** | **$24,200.00** | **$59,425.00** | | |
 
 Динара Юсупова closed nothing and committed nothing. She is in the table anyway,
 paid her fixed salary — a developer with no activity is still on the payroll, and
@@ -127,7 +127,7 @@ a report that dropped her would be wrong in the most expensive direction.
 | `T-DUPLICATE-DIVERGENT-FIRST` | `PAY-DUP-2` | paid 6 points to Ева Мержанова | first occurrence wins even when the repeat disagrees |
 | `T-DUPLICATE-DIVERGENT-SECOND` | `PAY-DUP-2` | excluded — `duplicate_key` | same key, different estimate and status — paying both would double-count |
 | `T-MALFORMED-NO-STATUS` | `PAY-MALFORMED-NO-STATUS` | rejected at hydration — `malformed_record` | a task with no status cannot be judged payable |
-| `T-MALFORMED-NO-KEY` | `PAY-MALFORMED-NO-KEY` | rejected at hydration — `malformed_record` | a task with no key cannot be reported on |
+| `T-MALFORMED-NO-KEY` | `PAY-MALFORMED-NO-KEY` | rejected at hydration — `malformed_record` | a task with no key cannot be named in the report either |
 | `T-MALFORMED-BAD-DATE` | `PAY-MALFORMED-BAD-DATE` | rejected at hydration — `malformed_record` | an unparseable date is not a date |
 | `T-MALFORMED-STATUS-TYPE` | `PAY-MALFORMED-STATUS-TYPE` | rejected at hydration — `malformed_record` | a number where the status belongs |
 | `T-WARN-RESOLVED-BEFORE-STARTED` | `PAY-WARN-1` | paid 7 points to Иван Петров + warning `resolved_before_started` | paid despite the impossible dates — withholding pay over a bad timestamp underpays a real person, so it is flagged instead |

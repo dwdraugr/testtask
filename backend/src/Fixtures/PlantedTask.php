@@ -36,6 +36,20 @@ final readonly class PlantedTask
         public bool $imputed = false,
         public ?string $warning = null,
         public string $expectation = '',
+        public ?string $observedId = null,
     ) {
+    }
+
+    /**
+     * How the record will be named in the report.
+     *
+     * Usually the key, but a record with no key at all cannot be named by one —
+     * it surfaces as "(unidentified)", and the catalogue has to say so rather
+     * than pretend the exclusion will be labelled with a key the file does not
+     * contain.
+     */
+    public function reportedAs(): string
+    {
+        return $this->observedId ?? $this->key;
     }
 }

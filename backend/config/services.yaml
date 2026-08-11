@@ -17,6 +17,7 @@ services:
         autoconfigure: true
         bind:
             string $dataDir: '%app.data_dir%'
+            float $ratePerPoint: '%app.rate_per_point%'
 
     App\:
         resource: '../src/'

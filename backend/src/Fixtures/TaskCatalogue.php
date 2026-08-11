@@ -78,9 +78,12 @@ final class TaskCatalogue
     private static function periodBoundaries(): array
     {
         return [
-            self::counted('T-PERIOD-FIRST-INSTANT', ['resolvedAt' => self::PERIOD_FIRST_INSTANT], 3.0, 'the very first instant of July is inside'),
-            self::counted('T-PERIOD-LAST-SECOND', ['resolvedAt' => self::PERIOD_LAST_SECOND], 3.0, 'the last second of July is inside'),
-            self::counted('T-PERIOD-OFFSET-PULLS-IN', ['resolvedAt' => '2026-08-01T01:30:00+03:00'], 8.0, 'reads as August locally, but 22:30 on 31 July in UTC'),
+            // Started in June, finished on the stroke of July — the inProgressAt
+            // has to move too, or the boundary case would also trip the
+            // inconsistent-dates warning and stop testing one thing at a time.
+            self::counted('T-PERIOD-FIRST-INSTANT', ['estimate' => 3, 'inProgressAt' => '2026-06-26T09:00:00Z', 'resolvedAt' => self::PERIOD_FIRST_INSTANT], 3.0, 'the very first instant of July is inside'),
+            self::counted('T-PERIOD-LAST-SECOND', ['estimate' => 3, 'resolvedAt' => self::PERIOD_LAST_SECOND], 3.0, 'the last second of July is inside'),
+            self::counted('T-PERIOD-OFFSET-PULLS-IN', ['estimate' => 8, 'resolvedAt' => '2026-08-01T01:30:00+03:00'], 8.0, 'reads as August locally, but 22:30 on 31 July in UTC'),
 
             self::excluded('T-PERIOD-NEXT-INSTANT', ['resolvedAt' => self::PERIOD_NEXT_INSTANT], 'resolved_outside_period', 'the first instant of August is outside — this is what half-open means'),
             self::excluded('T-PERIOD-SECOND-BEFORE', ['resolvedAt' => self::PERIOD_SECOND_BEFORE], 'resolved_outside_period', 'one second before July starts'),
@@ -97,11 +100,11 @@ final class TaskCatalogue
     private static function assigneeMatching(): array
     {
         return [
-            self::counted('T-ASSIGNEE-LOWERCASE', ['assignee' => 'иван петров'], 2.0, 'case folded away'),
-            self::counted('T-ASSIGNEE-DOUBLE-SPACE', ['assignee' => 'Иван  Петров'], 2.0, 'repeated whitespace collapsed'),
-            self::counted('T-ASSIGNEE-PADDED', ['assignee' => '  Мария Соколова  '], 2.0, 'surrounding whitespace trimmed', Roster::MARIA),
-            self::counted('T-ASSIGNEE-YO-FOLDED', ['assignee' => 'Пётр Ковалев'], 2.0, 'roster spells the surname with ё, the tracker with е', Roster::PETR),
-            self::counted('T-ASSIGNEE-NBSP', ['assignee' => "Мария\u{00A0}Соколова"], 2.0, 'a no-break space survives a spreadsheet copy-paste and must not cost a payment', Roster::MARIA),
+            self::counted('T-ASSIGNEE-LOWERCASE', ['estimate' => 2, 'assignee' => 'иван петров'], 2.0, 'case folded away'),
+            self::counted('T-ASSIGNEE-DOUBLE-SPACE', ['estimate' => 2, 'assignee' => 'Иван  Петров'], 2.0, 'repeated whitespace collapsed'),
+            self::counted('T-ASSIGNEE-PADDED', ['estimate' => 2, 'assignee' => '  Мария Соколова  '], 2.0, 'surrounding whitespace trimmed', Roster::MARIA),
+            self::counted('T-ASSIGNEE-YO-FOLDED', ['estimate' => 2, 'assignee' => 'Пётр Ковалев'], 2.0, 'roster spells the surname with ё, the tracker with е', Roster::PETR),
+            self::counted('T-ASSIGNEE-NBSP', ['estimate' => 2, 'assignee' => "Мария\u{00A0}Соколова"], 2.0, 'a no-break space survives a spreadsheet copy-paste and must not cost a payment', Roster::MARIA),
 
             self::excluded('T-ASSIGNEE-UNKNOWN', ['assignee' => 'Сергей Незнамов'], 'assignee_unknown', 'assigned to somebody who is not on the roster'),
             self::excluded('T-ASSIGNEE-NULL', ['assignee' => null], 'assignee_missing', 'no assignee at all'),
@@ -169,7 +172,7 @@ final class TaskCatalogue
     {
         return [
             self::malformedTask('T-MALFORMED-NO-STATUS', ['status' => self::ABSENT], 'a task with no status cannot be judged payable'),
-            self::malformedTask('T-MALFORMED-NO-KEY', ['key' => self::ABSENT], 'a task with no key cannot be reported on'),
+            self::malformedTask('T-MALFORMED-NO-KEY', ['key' => self::ABSENT], 'a task with no key cannot be named in the report either', '(unidentified)'),
             self::malformedTask('T-MALFORMED-BAD-DATE', ['resolvedAt' => 'yesterday afternoon'], 'an unparseable date is not a date'),
             self::malformedTask('T-MALFORMED-STATUS-TYPE', ['status' => 42], 'a number where the status belongs'),
         ];
@@ -272,12 +275,12 @@ final class TaskCatalogue
     /**
      * @param array<string, mixed> $overrides
      */
-    private static function malformedTask(string $defectId, array $overrides, string $expectation): PlantedTask
+    private static function malformedTask(string $defectId, array $overrides, string $expectation, ?string $observedId = null): PlantedTask
     {
         $key = self::keyFor($defectId);
         $record = self::record($key, $overrides);
 
-        return new PlantedTask($defectId, $key, $record, Outcome::Malformed, reason: 'malformed_record', expectation: $expectation);
+        return new PlantedTask($defectId, $key, $record, Outcome::Malformed, reason: 'malformed_record', expectation: $expectation, observedId: $observedId);
     }
 
     /**

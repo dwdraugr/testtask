@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Fixtures;
 
+use DateTimeImmutable;
+
 use function sprintf;
 
 /**
@@ -105,7 +107,7 @@ final readonly class FillerGenerator
             'status' => $status,
             'estimate' => $estimate,
             'assignee' => $owner,
-            'inProgressAt' => $this->dayInJuly(),
+            'inProgressAt' => $this->startedBefore($resolvedAt),
             'resolvedAt' => $resolvedAt,
         ];
 
@@ -143,6 +145,25 @@ final readonly class FillerGenerator
             day: substr($date, 0, 10),
             expectation: 'filler',
         );
+    }
+
+    /**
+     * Work starts before it finishes.
+     *
+     * Drawing both ends independently made roughly a quarter of the filler
+     * resolve before it started, which buried the one deliberately impossible
+     * task under a pile of accidental ones — an inconsistency that means nothing
+     * is worse than useless in a report meant to flag inconsistencies.
+     */
+    private function startedBefore(?string $resolvedAt): string
+    {
+        if (null === $resolvedAt) {
+            return $this->dayInJuly();
+        }
+
+        $resolved = new DateTimeImmutable($resolvedAt);
+
+        return $resolved->modify(sprintf('-%d days', $this->random->between(1, 12)))->format('Y-m-d\TH:i:s\Z');
     }
 
     private function dayInJuly(): string

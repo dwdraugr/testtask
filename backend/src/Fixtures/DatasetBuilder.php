@@ -148,6 +148,27 @@ final readonly class DatasetBuilder
             if ($task->imputed && (!is_string($type) || !isset($medians[$type]))) {
                 throw new LogicException(sprintf('Task %s expects an imputed estimate but its type has no median.', $task->key));
             }
+
+            $this->assertDeclaredPointsMatchTheRecord($task);
+        }
+    }
+
+    /**
+     * A catalogue entry declares what a task is worth, and the record carries an
+     * estimate. Nothing stopped the two from drifting apart, and when they did
+     * every count still lined up while the expected figures were quietly wrong —
+     * which is how this check came to exist.
+     */
+    private function assertDeclaredPointsMatchTheRecord(PlantedTask $task): void
+    {
+        if (Outcome::Counted !== $task->outcome || $task->imputed) {
+            return;
+        }
+
+        $estimate = $this->usableEstimate($task);
+
+        if ($estimate !== $task->points) {
+            throw new LogicException(sprintf('Task %s claims %s points but its record carries an estimate of %s.', $task->key, var_export($task->points, true), var_export($estimate, true)));
         }
     }
 
