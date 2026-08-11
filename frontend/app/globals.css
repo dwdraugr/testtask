@@ -4,27 +4,33 @@
  * CSS module objects are typed as index signatures, which collides with the
  * noPropertyAccessFromIndexSignature flag that keeps API payloads honest. That
  * flag is worth far more than scoped class names on a single-screen app.
+ *
+ * The only styling here that is not decoration: numbers are monospaced and
+ * right-aligned. Money set in a proportional font cannot be compared down a
+ * column, and comparing down the column is the entire job.
  */
 
 :root {
   --bg: #ffffff;
+  --surface: #fafbfc;
   --fg: #16181d;
   --muted: #6a7180;
   --line: #e3e6ea;
   --accent: #2b5fd9;
-  --warn-bg: #fff7ed;
-  --warn-line: #f5d5ae;
+  --alert-bg: #fff5f5;
+  --alert-line: #f0c2c2;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #14161a;
+    --surface: #1a1d22;
     --fg: #e9ecf1;
     --muted: #98a0ae;
     --line: #2a2e36;
     --accent: #7aa2f7;
-    --warn-bg: #2a2118;
-    --warn-line: #4d3c27;
+    --alert-bg: #2a1a1a;
+    --alert-line: #4d2a2a;
   }
 }
 
@@ -57,7 +63,286 @@ main {
   padding: 32px 24px 96px;
 }
 
+.page-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
 h1 {
   font-size: 22px;
   margin: 0 0 4px;
+}
+
+h2 {
+  font-size: 17px;
+  margin: 0 0 8px;
+}
+
+.subtitle {
+  margin: 0;
+  color: var(--muted);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------- table --- */
+
+table.payroll {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+table.payroll th,
+table.payroll td {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+
+table.payroll thead th {
+  padding: 0;
+  border-bottom: 2px solid var(--line);
+  white-space: nowrap;
+}
+
+table.payroll thead button {
+  width: 100%;
+  padding: 8px 12px;
+  background: none;
+  border: 0;
+  font: inherit;
+  font-weight: 600;
+  color: inherit;
+  cursor: pointer;
+  text-align: inherit;
+  display: flex;
+  gap: 6px;
+  align-items: baseline;
+}
+
+table.payroll thead th.num button {
+  justify-content: flex-end;
+}
+
+table.payroll thead button:hover {
+  color: var(--accent);
+}
+
+table.payroll thead button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.arrow {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+th[aria-sort="ascending"] .arrow,
+th[aria-sort="descending"] .arrow {
+  color: var(--accent);
+}
+
+.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+}
+
+table.payroll tfoot th,
+table.payroll tfoot td {
+  border-top: 2px solid var(--line);
+  border-bottom: 0;
+  font-weight: 700;
+}
+
+table.payroll tbody tr:hover {
+  background: var(--surface);
+}
+
+/* --------------------------------------------------------- month picker --- */
+
+.month-picker {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.month-picker label {
+  color: var(--muted);
+}
+
+.month-picker input,
+.month-picker button {
+  font: inherit;
+  padding: 5px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  color: inherit;
+}
+
+.month-picker button {
+  cursor: pointer;
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* -------------------------------------------------------------- failure --- */
+
+.failure {
+  border: 1px solid var(--alert-line);
+  background: var(--alert-bg);
+  border-radius: 8px;
+  padding: 16px 20px;
+}
+
+.failure .hint {
+  color: var(--muted);
+  margin-bottom: 0;
+}
+
+code {
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-size: 0.9em;
+}
+
+/* ------------------------------------------------------------- excluded --- */
+
+.excluded {
+  margin-top: 40px;
+}
+
+.excluded h2,
+.excluded h3 {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.excluded h3 {
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  margin: 20px 0 8px;
+}
+
+.tally {
+  font-weight: 400;
+  font-size: 13px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.empty {
+  color: var(--muted);
+  margin: 0;
+}
+
+.sections {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 900px) {
+  .sections {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 32px;
+  }
+}
+
+details.group {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  margin-bottom: 6px;
+  background: var(--surface);
+}
+
+details.group.aside {
+  margin-top: 12px;
+  background: none;
+}
+
+details.group summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  padding: 8px 12px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+details.group summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.group-title {
+  font-weight: 600;
+}
+
+.group-code {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.group-count {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+  font-weight: 700;
+}
+
+.group-impact {
+  color: var(--muted);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  min-width: 15ch;
+  text-align: right;
+}
+
+.group-points {
+  font-size: 12px;
+}
+
+details.group ul {
+  list-style: none;
+  margin: 0;
+  padding: 0 12px 10px;
+  font-size: 13px;
+}
+
+details.group li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 4px 0;
+  border-top: 1px solid var(--line);
+}
+
+.subject {
+  color: var(--fg);
+}
+
+.detail {
+  color: var(--muted);
 }
