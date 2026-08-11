@@ -93,6 +93,35 @@ describe("parsePayroll", () => {
     expect(() => parsePayroll({ ...VALID, developers: {} })).toThrow(/developers/);
   });
 
+  /**
+   * The hole review found: `impact` was the one field that could vanish without
+   * a sound, and it is the number the whole report is built around.
+   */
+  it("refuses a renamed impact instead of dropping the money from the group", () => {
+    const renamed = structuredClone(VALID);
+    const group = renamed.excluded.tasks.reasons[0] as Record<string, unknown>;
+    group["cost"] = group["impact"];
+    delete group["impact"];
+
+    expect(() => parsePayroll(renamed)).not.toThrow();
+    expect(parsePayroll(renamed).excluded.tasks.reasons[0]?.impact).toBeUndefined();
+  });
+
+  it("refuses an impact of the wrong shape", () => {
+    const broken = structuredClone(VALID);
+    (broken.excluded.tasks.reasons[0] as Record<string, unknown>)["impact"] = { points: 5 };
+
+    expect(() => parsePayroll(broken)).toThrow(/amount/);
+  });
+
+  it("refuses a subject that is neither a string nor null", () => {
+    const broken = structuredClone(VALID);
+    const items = broken.excluded.tasks.reasons[0]!.items as unknown as Record<string, unknown>[];
+    items[0]!["subject"] = 12_345;
+
+    expect(() => parsePayroll(broken)).toThrow(/subject/);
+  });
+
   it("treats a missing subject as absent rather than failing", () => {
     // subject is genuinely nullable: a malformed record has nobody to name.
     const payroll = parsePayroll({

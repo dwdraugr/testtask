@@ -209,28 +209,61 @@ function parseSection(section: Record<string, unknown>): ExclusionSection {
     count: num(section, "count"),
     reasons: list(section, "reasons").map((entry, index) => {
       const group = record(entry, `reasons[${index}]`);
-      const impact = group["impact"];
 
       return {
         code: str(group, "code"),
         title: str(group, "title"),
         count: num(group, "count"),
-        ...(isRecord(impact)
-          ? { impact: { points: num(impact, "points"), amount: num(impact, "amount") } }
-          : {}),
+        ...parseImpact(group),
         items: list(group, "items").map((raw, itemIndex) => {
           const item = record(raw, `items[${itemIndex}]`);
-          const subject = item["subject"];
 
           return {
             id: str(item, "id"),
-            subject: typeof subject === "string" ? subject : null,
+            subject: nullableStr(item, "subject"),
             detail: str(item, "detail"),
           };
         }),
       };
     }),
   };
+}
+
+/**
+ * Absent is legitimate — commit groups carry no money — but present-and-wrong
+ * is not. Treating those the same is how the field the report is built around
+ * disappears without a sound: a renamed `impact` would leave the group looking
+ * complete, minus the number that makes it worth reading.
+ */
+function parseImpact(group: Record<string, unknown>): {
+  impact?: { points: number; amount: number };
+} {
+  if (!("impact" in group)) {
+    return {};
+  }
+
+  const impact = record(group["impact"], "impact");
+
+  return { impact: { points: num(impact, "points"), amount: num(impact, "amount") } };
+}
+
+/**
+ * A genuinely nullable field: a malformed record has nobody to name. Anything
+ * that is neither a string nor null is a contract change, not an absence — and
+ * the assignee is quoted verbatim precisely so a misspelling stays visible.
+ */
+function nullableStr(source: Record<string, unknown>, key: string): string | null {
+  const value = source[key];
+
+  if (value === null || value === undefined) {
+    return null;
+  }
+
+  if (typeof value !== "string") {
+    throw new TypeError(`Expected "${key}" to be a string or null.`);
+  }
+
+  return value;
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {

@@ -21,7 +21,10 @@ export interface SortState {
 export const DEFAULT_SORT: SortState = { column: "total", direction: "desc" };
 
 export function sortRows(rows: readonly DeveloperRow[], sort: SortState): readonly DeveloperRow[] {
-  const collator = new Intl.Collator(undefined, { sensitivity: "base" });
+  // Pinned, not ambient: this list is rendered on the server and hydrated in
+  // the browser, and two different locales would order the rows two different
+  // ways for the same data.
+  const collator = new Intl.Collator("en-US", { sensitivity: "base" });
   const direction = sort.direction === "asc" ? 1 : -1;
 
   return rows.toSorted((left, right) => {

@@ -4,6 +4,8 @@ import { PayrollTable } from "@/components/PayrollTable";
 import { monthLabel } from "@/lib/format";
 import { fetchPayroll, PayrollError, type PayrollFailure } from "@/lib/payroll";
 
+// Matches the sample dataset. Real files from another period open empty until
+// a month is chosen, which the audit reports as period_outside_data.
 const DEFAULT_MONTH = "2026-07";
 
 const HEADINGS: Readonly<Record<PayrollFailure["kind"], string>> = {
@@ -40,7 +42,10 @@ export default async function Home({
             Fixed salary plus $25 per story point closed in {monthLabel(month)}
           </p>
         </div>
-        <MonthPicker month={month} />
+        {/* Keyed so a Back navigation remounts it: the input is seeded from the
+            URL once, and without a remount it keeps the month the reader typed
+            while the table shows the one they went back to. */}
+        <MonthPicker key={month} month={month} />
       </header>
 
       <Report month={month} />

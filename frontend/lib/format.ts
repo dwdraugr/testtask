@@ -26,7 +26,13 @@ export function points(value: number): string {
 
 /** "2026-07" as something a person reads without decoding. */
 export function monthLabel(month: string): string {
-  const [year, monthNumber] = month.split("-");
+  const parsed = /^(\d{4})-(\d{2})$/.exec(month);
+
+  if (parsed === null) {
+    return month;
+  }
+
+  const [, year, monthNumber] = parsed;
 
   if (year === undefined || monthNumber === undefined) {
     return month;
